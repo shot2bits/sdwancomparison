@@ -24,6 +24,7 @@ ${RESEARCH_METRIC_METHOD}
 Methodology: ${SITE_URL}/shortlist/research-methodology/
 
 Research: https://netify.co.uk/marketplace/data.json
+Provider catalogue: https://netify.co.uk/marketplace/providers.json
 Published prices: https://netify.co.uk/marketplace/prices.csv
 Provider record: https://netify.co.uk/marketplace/
 Managed SD-WAN: https://netify.co.uk/marketplace/managed-sd-wan/

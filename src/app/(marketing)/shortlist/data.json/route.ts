@@ -90,6 +90,7 @@ export async function GET(request: Request) {
         providers: buildShortlistMarketView(vendors, view).map(v=>({...v,...bestFor(v),editorial:approvedEditorialReview(v),uk_status:ukStatus(v)})),
       }])),
       service: {description:SOURCING_DESCRIPTION,commission:COMMISSION_DESCRIPTION, response_target:SOURCING_TARGET, response_panel:panel.map(publicPanelMember), research_requires_identity:false, supplier_disclosure_requires_recipient_consent:true},
+      provider_catalogue_url: "https://netify.co.uk/marketplace/providers.json",
       published_prices: publishedPriceRows(),
       pricing_model_notes: pricingModelNotesFor(vendors.map((provider) => provider.slug)),
       pricing_model_checked: PRICING_MODEL_CHECKED,
@@ -99,6 +100,7 @@ export async function GET(request: Request) {
         json: `${MARKETPLACE_HOME}data.json`,
         csv: `${MARKETPLACE_HOME}data.csv`,
         prices_csv: `${MARKETPLACE_HOME}prices.csv`,
+        provider_catalogue: "https://netify.co.uk/marketplace/providers.json",
       },
   };
   const body = JSON.stringify(publicEvidenceOutput(payload));
