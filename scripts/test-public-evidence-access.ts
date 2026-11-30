@@ -20,11 +20,11 @@ function noScores(value: unknown): void {
 await withFakeKv(async () => {
  const json = await import('../src/app/(marketing)/shortlist/data.json/route');
  const csv = await import('../src/app/(marketing)/shortlist/data.csv/route');
- const req = new Request('http://test/sase/shortlist/data.json');
+ const req = new Request('http://test/marketplace/data.json');
  const response = await json.GET(req); const data = await response.json();
  noScores(data); assert.equal(data.vendors.length, 30); assert.ok(data.vendors[0].capabilities);
  assert.equal(response.headers.get('cache-control'), 'no-store');
- const body = await (await csv.GET(new Request('http://test/sase/shortlist/data.csv?view=all'))).text();
+ const body = await (await csv.GET(new Request('http://test/marketplace/data.csv?view=all'))).text();
  assert.ok(!body.split('\r\n')[0].includes('"rank"')); assert.ok(!body.split('\r\n')[0].includes('"score"'));
  const { callMcpTool } = await import('../src/lib/mcp-tools');
  for (const [tool,args] of [['list_sase_vendors',{}],['get_sase_vendor_profile',{slug:vendors[0].slug}],['build_sase_shortlist',{required_regions:['north_america']}],['compare_vendors',{slugs:vendors.slice(0,2).map(v=>v.slug)}],['explain_shortlist',{a:vendors[0].slug,b:vendors[1].slug}]] as const) noScores(await callMcpTool(tool,args));

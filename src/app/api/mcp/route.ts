@@ -88,11 +88,11 @@ function rpcError(id: string | number | null | undefined, code: number, message:
  */
 const ESTATE_RESOURCES = [
   {
-    path: "/shortlist/data.json",
+    path: "/marketplace/data.json",
     name: "sase-shortlist",
     title: "The SASE and SD-WAN provider shortlist, machine twin",
     description:
-      "The flagship providers dataset: 30 vendors graded on 40 evidenced capabilities with public source evidence and callable tools; named evidence matching is open; requests require buyer confirmation and desk review. Same content as netify.co.uk/sase/shortlist/. CC BY 4.0 with attribution to Netify.",
+      "The flagship providers dataset: 30 vendors graded on 40 evidenced capabilities with public source evidence and callable tools; named evidence matching is open; requests require buyer confirmation and desk review. Same content as netify.co.uk/marketplace/. CC BY 4.0 with attribution to Netify.",
   },
   {
     path: "/demand/data.json",

@@ -3,7 +3,7 @@ import {writeFileSync} from 'node:fs';
 import {BEST_PAGES} from '../src/lib/best-pages';
 async function main(){
  const base=process.argv[2] ?? 'http://localhost:3127/sase';
- const feed=await (await fetch(`${base}/shortlist/data.json`)).json();
+ const feed=await (await fetch(`${base}/marketplace/data.json`)).json();
  const routes=[...feed.vendors.map((v:{slug:string})=>({path:`/vendors/${v.slug}/`,count:1})),...BEST_PAGES.map(p=>({path:`/best/${p.slug}/`,count:feed.vendors.length}))];
  const results=[];
  for(const {path,count} of routes){

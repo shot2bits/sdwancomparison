@@ -144,7 +144,7 @@ export default function SignIn({ role, prompt, onAuthed, publishRfpId, circuitIn
       )}
       {devLink && <p className="text-xs text-[var(--ink-500)] mt-1">Preview link (email not configured): <a className="underline" href={devLink}>sign in</a></p>}
       {error && <p role="alert" className="text-sm text-red-700 mt-2">{error}</p>}
-      {projectRequired && <a className="mt-3 inline-block font-medium underline" href="/sase/shortlist/" data-access-route="project">Describe your requirement and prepare a request →</a>}
+      {projectRequired && <a className="mt-3 inline-block font-medium underline" href="/marketplace/" data-access-route="project">Describe your requirement and prepare a request →</a>}
       {!sent && (
         <p className="text-xs text-[var(--ink-500)] mt-2">
           <button type="button" onClick={() => setCodeOpen((v) => !v)} className="underline hover:text-[var(--ink-900)]">Already have a 6-digit code from us?</button>

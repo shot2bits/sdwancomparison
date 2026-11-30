@@ -119,7 +119,7 @@ export default function GuidedStart() {
       if (features.length) p.set("p", features.map((f) => f.slice(0, 3)).join(".")); // shortFid = fid.slice(0,3), e.g. f12
       if (s.project === "migration") p.set("i", "mpls_migration");
       if (s.delivery !== "any") p.set("m", s.delivery);
-      router.push(`/shortlist?${p.toString()}`);
+      router.push(`/marketplace?${p.toString()}`);
       return;
     }
     // auction or quote_room: both land on the project-notice wizard prefilled.

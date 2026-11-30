@@ -35,7 +35,7 @@ export default function SourcingActions({
           <a
             key={action}
             className="underline"
-            href={`/sase/shortlist/?provider=${encodeURIComponent(slug)}&action=${action}#sourcing-brief`}
+            href={`/marketplace/?provider=${encodeURIComponent(slug)}&action=${action}#sourcing-brief`}
           >
             {SOURCING_ACTION_LABELS[action]}
           </a>

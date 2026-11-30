@@ -78,8 +78,42 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    const workspaceQuery = ["core", "qa", "workspace", "cap"].flatMap((key) => [
+      { source: "/marketplace", has: [{ type: "query" as const, key }], destination: "/marketplace/workspace" },
+      { source: "/marketplace/", has: [{ type: "query" as const, key }], destination: "/marketplace/workspace/" },
+    ]);
+    return { beforeFiles: workspaceQuery };
+  },
   async redirects() {
+    const marketplaceRedirects = [
+      ["/sase", "/marketplace/"],
+      ["/sase/", "/marketplace/"],
+      ["/sase/shortlist", "/marketplace/"],
+      ["/sase/shortlist/", "/marketplace/"],
+      ["/sase/shortlist/managed-sd-wan", "/marketplace/managed-sd-wan/"],
+      ["/sase/shortlist/managed-sd-wan/", "/marketplace/managed-sd-wan/"],
+      ["/sase/shortlist/sd-wan-vendors", "/marketplace/sd-wan-vendors/"],
+      ["/sase/shortlist/sd-wan-vendors/", "/marketplace/sd-wan-vendors/"],
+      ["/sase/shortlist/sase-vendors", "/marketplace/sase-vendors/"],
+      ["/sase/shortlist/sase-vendors/", "/marketplace/sase-vendors/"],
+      ["/sase/shortlist/print", "/marketplace/print/"],
+      ["/sase/shortlist/print/", "/marketplace/print/"],
+      ["/sase/shortlist/data.json", "/marketplace/data.json"],
+      ["/sase/shortlist/data.json/", "/marketplace/data.json"],
+      ["/sase/shortlist/data.csv", "/marketplace/data.csv"],
+      ["/sase/shortlist/data.csv/", "/marketplace/data.csv"],
+      ["/sase/shortlist/market-record.json", "/marketplace/market-record.json"],
+      ["/sase/shortlist/market-record.json/", "/marketplace/market-record.json"],
+      ["/sase/shortlist/cite.bib", "/marketplace/cite.bib"],
+      ["/sase/shortlist/cite.bib/", "/marketplace/cite.bib"],
+      ["/sase/shortlist/comparison-chart.png", "/marketplace/comparison-chart.png"],
+      ["/sase/shortlist/comparison-chart.png/", "/marketplace/comparison-chart.png"],
+    ].map(([source, destination]) => ({ source, destination, statusCode: 301 as const, basePath: false as const }));
     return [
+      ...marketplaceRedirects,
+      { source: "/sase/shortlist/outcomes/:id", destination: "/marketplace/outcomes/:id/", statusCode: 301, basePath: false },
+      { source: "/sase/shortlist/outcomes/:id/", destination: "/marketplace/outcomes/:id/", statusCode: 301, basePath: false },
       // Phase A briefly published /connect/. The single connector page is /connector/.
       { source: "/connect", destination: "/connector/", permanent: true },
       { source: "/connect/", destination: "/connector/", permanent: true },
@@ -89,14 +123,14 @@ const nextConfig: NextConfig = {
       {
         source: "/shortlist",
         has: [{ type: "host", value: "sase.netify.co.uk" }],
-        destination: "https://netify.co.uk/sase/shortlist/",
+        destination: "https://netify.co.uk/marketplace/",
         statusCode: 301,
         basePath: false,
       },
       {
         source: "/shortlist/",
         has: [{ type: "host", value: "sase.netify.co.uk" }],
-        destination: "https://netify.co.uk/sase/shortlist/",
+        destination: "https://netify.co.uk/marketplace/",
         statusCode: 301,
         basePath: false,
       },
@@ -210,21 +244,12 @@ const nextConfig: NextConfig = {
       { source: "/rfp-builder/sse/", destination: "https://netify.co.uk/", statusCode: 301 },
       // /shortlist is the flagship for the head terms; the standalone
       // best-of pages for those queries were retired 12 June 2026.
-      {
-        source: "/best/sd-wan-providers",
-        destination: "/shortlist",
-        statusCode: 301,
-      },
-      {
-        source: "/best/sase-providers",
-        destination: "/shortlist",
-        statusCode: 301,
-      },
-      {
-        source: "/best/managed-sd-wan-providers",
-        destination: "/shortlist",
-        statusCode: 301,
-      },
+      { source: "/sase/best/sd-wan-providers", destination: "/marketplace/", statusCode: 301, basePath: false },
+      { source: "/sase/best/sd-wan-providers/", destination: "/marketplace/", statusCode: 301, basePath: false },
+      { source: "/sase/best/sase-providers", destination: "/marketplace/", statusCode: 301, basePath: false },
+      { source: "/sase/best/sase-providers/", destination: "/marketplace/", statusCode: 301, basePath: false },
+      { source: "/sase/best/managed-sd-wan-providers", destination: "/marketplace/", statusCode: 301, basePath: false },
+      { source: "/sase/best/managed-sd-wan-providers/", destination: "/marketplace/", statusCode: 301, basePath: false },
     ];
   },
 };

@@ -31,7 +31,7 @@ export default function AccountPage() {
         <h2 id="access-heading" className="text-2xl font-semibold tracking-tight">What would you like to do?</h2>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {[
-            ['New requirement', 'Describe your SD-WAN or SASE requirement. Review the brief and approve which suppliers Netify may approach.', '/sase/shortlist/', 'project'],
+            ['New requirement', 'Describe your SD-WAN or SASE requirement. Review the brief and approve which suppliers Netify may approach.', '/marketplace/', 'project'],
             ['Return to my workspace', 'Sign in below to reopen a confirmed request or published project.', '#workspace-sign-in', 'returning'],
             ['Supplier access', 'Register your company or return to the supplier area.', '/sase/for-suppliers/', 'supplier'],
             ['Reseller order portal', 'Place and track orders through the Netify reseller portal.', 'https://reseller.netify.co.uk/', 'reseller'],
@@ -57,7 +57,7 @@ export default function AccountPage() {
       <div className="mb-8 rounded-md border border-[var(--ink-200,#e5e5e5)] p-5">
         <p className="m-0 text-sm text-[var(--ink-600,#555)]">
           You can return to a confirmed sourcing request, approved circuit-pricing request or published project with the same work email. To start a new requirement,{" "}
-          <a href="/sase/shortlist/" data-access-route="project" className="underline">describe your project and prepare a sourcing request</a>.
+          <a href="/marketplace/" data-access-route="project" className="underline">describe your project and prepare a sourcing request</a>.
         </p>
       </div>
 

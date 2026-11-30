@@ -50,6 +50,6 @@ for (const criteria of [{service_model:'managed',required_regions:['north_americ
 }
 const resume=await fetch(comparison.resume_url,{signal:AbortSignal.timeout(30000)});
 assert.equal(resume.status,200);
-assert.equal(new URL(resume.url).pathname,'/sase/shortlist/');
+assert.equal(new URL(resume.url).pathname,'/marketplace/');
 result.push({case:'human comparison handoff resolves to live shortlist',passed:true});
 console.log(JSON.stringify({checked_at:new Date().toISOString(),endpoint:endpoint.href,classification:'synthetic_read_only_acceptance_not_buyer_or_assistant_adoption',checks:result},null,2));

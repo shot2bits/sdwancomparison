@@ -5,8 +5,8 @@ export const PRIORITY_PAGES = [
   '/sase-sd-wan-rfp-builder/', '/resell/bt-business-broadband/',
   '/tools/bt-cloud-voice-pricing-calculator/', '/tools/bt-one-phone-replacement/',
   '/insights/broadband-reseller-companies/', '/resell/voip-reseller/',
-  '/sase/shortlist/', '/sase/shortlist/sd-wan-vendors/',
-  '/sase/shortlist/sase-vendors/', '/sase/shortlist/managed-sd-wan/',
+  '/marketplace/', '/marketplace/sd-wan-vendors/',
+  '/marketplace/sase-vendors/', '/marketplace/managed-sd-wan/',
 ] as const;
 export function measurementPage(raw: string): string {
   try {

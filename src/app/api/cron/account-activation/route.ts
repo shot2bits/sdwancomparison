@@ -36,7 +36,7 @@ function cronAuthorised(req: Request): boolean {
 
 function emailBodies(unsubUrl: string) {
   const startUrl = `${SITE_URL}/rfp-builder/new/`;
-  const shortlistUrl = `${SITE_URL}/shortlist/`;
+  const shortlistUrl = `https://netify.co.uk/marketplace/`;
   const benefits = [
     "Answer five quick questions and Netify assembles a complete RFP from its question bank. No document writing.",
     "Research provider evidence, approve named recipients and ask Netify to coordinate requests for written proposals. Compare the responses received against your questions.",

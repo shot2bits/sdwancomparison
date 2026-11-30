@@ -97,7 +97,7 @@ export default function RfpBuilderPage() {
             your requirement in a couple of minutes with the shortlist builder, then post a project or build an RFP only
             if you need one.
           </p>
-          <a href="/sase/shortlist/" className="inline-flex items-center rounded-full border border-[var(--ink-900)] px-4 py-2 text-sm no-underline text-[var(--ink-900)] transition-colors hover:bg-[var(--ink-900)] hover:text-white">
+          <a href="/marketplace/" className="inline-flex items-center rounded-full border border-[var(--ink-900)] px-4 py-2 text-sm no-underline text-[var(--ink-900)] transition-colors hover:bg-[var(--ink-900)] hover:text-white">
             Build a shortlist →
           </a>
         </div>

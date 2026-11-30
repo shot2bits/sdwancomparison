@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ view: str
   if(raw==="all" || !SHORTLIST_VIEW_KEYS.includes(raw as typeof SHORTLIST_VIEW_KEYS[number])) notFound();
   const view = parseShortlistMarketView(raw);
   const {title,description}=shortlistViewMetadata((await getLiveShortlistDataset()).vendors,view);
-  const canonical = `${SITE_URL}/shortlist/${view}/`;
+  const canonical = `https://netify.co.uk/marketplace/${view}/`;
   return { title, description, alternates: { canonical }, openGraph: { title, description, url: canonical, type: "website", locale: "en_GB" } };
 }
 

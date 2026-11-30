@@ -85,7 +85,7 @@ function sendEmails(body: LeadBody) {
   const to = process.env.LEAD_TO_EMAIL ?? "support@netify.com";
   const vendorList = vendorText(body.top_vendors);
   const linkedVendorList = vendorHtml(body.top_vendors);
-  const shortlistUrl = safeNetifyUrl(body.shortlist_url) ?? "https://netify.co.uk/sase/shortlist/";
+  const shortlistUrl = safeNetifyUrl(body.shortlist_url) ?? "https://netify.co.uk/marketplace/";
 
   const send = (payload: Record<string, unknown>) =>
     activityMailFetch("https://api.resend.com/emails", {

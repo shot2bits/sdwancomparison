@@ -122,9 +122,9 @@ async function main() {
       .mainEntity.map((q: any) => ({ q: q.name, a: q.acceptedAnswer.text })),
     faqs,
   );
-  assert.deepEqual(graph.find(g=>g["@type"]==="Service"),sourcingServiceSchema(`${SITE_URL}/shortlist/`));
+  assert.deepEqual(graph.find(g=>g["@type"]==="Service"),sourcingServiceSchema(`https://netify.co.uk/marketplace/`));
   const feed = await (
-    await feedGet(new Request("http://localhost/sase/shortlist/data.json"))
+    await feedGet(new Request("http://localhost/marketplace/data.json"))
   ).json();
   assert.equal(feed.last_reviewed,feed.entity.reviewed_at);
   for(const view of Object.values(feed.market_views) as {providers:{best_for:string}[]}[])assert.ok(view.providers.every(v=>v.best_for));

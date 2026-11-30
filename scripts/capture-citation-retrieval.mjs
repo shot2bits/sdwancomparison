@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {writeFile} from 'node:fs/promises';
 const origin=process.env.CITATION_CHECK_ORIGIN || 'https://netify.co.uk';
-const paths=['/sase/shortlist/','/sase/shortlist/data.json/','/sase/llms.txt','/sase/llms-full.txt','/robots.txt','/sitemap.xml'];
+const paths=['/marketplace/','/marketplace/data.json/','/sase/llms.txt','/sase/llms-full.txt','/robots.txt','/sitemap.xml'];
 const results=await Promise.all(paths.map(async path=>{
  try{
   const response=await fetch(origin+path,{signal:AbortSignal.timeout(30000)}),body=await response.text();

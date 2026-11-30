@@ -264,7 +264,7 @@ export const ProjectDetailsSchema = z.object({
   match_preview: ProviderMatchPreviewSchema.optional(),
   /** Server-owned publication/unlock projection; write routes strip client copies. */
   marketplace_state: ProjectMarketplaceStateSchema.optional(),
-  /** Optimistic revision for shared marketplace/shortlist/sector autosave. */
+  /** Optimistic revision for shared marketplace/marketplace/sector autosave. */
   marketplace_revision: z.number().int().min(0).default(0),
   owner_email: z.string().default(""), // buyer account that owns this RFP (private, never in public projection); empty for anonymous drafts
   methodology_version: z.string().default("2026.1"),

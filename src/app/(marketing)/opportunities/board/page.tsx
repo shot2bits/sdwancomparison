@@ -106,7 +106,7 @@ export default async function OpportunityBoardPage() {
       <section className="mt-12" aria-labelledby="board-outcomes">
         <h2 id="board-outcomes" className="text-lg font-semibold mb-1">Approved sourcing outcomes</h2>
         <p className="text-sm text-[var(--ink-600)] mb-4">Separate from the live notices above, this record lists buyer-approved anonymous sourcing outcomes, including declines and incomplete outcomes. A submitted project does not appear here until the outcome has been reviewed and the buyer has approved publication.</p>
-        {outcomes.length === 0 ? <p>No approved outcome records have been published yet.</p> : outcomes.map(record => <div key={record.id}><MarketOutcomeView record={record}/><Link href={`/shortlist/outcomes/${record.id}/`}>Read the outcome</Link></div>)}
+        {outcomes.length === 0 ? <p>No approved outcome records have been published yet.</p> : outcomes.map(record => <div key={record.id}><MarketOutcomeView record={record}/><Link href={`/marketplace/outcomes/${record.id}/`}>Read the outcome</Link></div>)}
       </section>
     </div>
   );

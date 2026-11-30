@@ -179,7 +179,7 @@ export default async function ComparePage({ params }: Props) {
           pageUrl={`${SITE_URL}/compare/${pair}`}
         />
         <p className="mt-3 text-sm text-[var(--ink-500)]">
-          Or <Link href="/shortlist/" className="underline">explore source evidence in the shortlist builder</Link>.
+          Or <Link href="/marketplace/" className="underline">explore source evidence in the shortlist builder</Link>.
         </p>
       </div>
 

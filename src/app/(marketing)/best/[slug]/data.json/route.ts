@@ -42,7 +42,7 @@ export async function GET(_req: Request, ctx: Ctx) {
           .sort()
           .slice(-1)[0] ?? "2026-06-10",
       criteria: page.input,
-      interactive_equivalent: `${SITE_URL}/shortlist/?${encodeScenario(result.input)}`,
+      interactive_equivalent: `https://netify.co.uk/marketplace/?${encodeScenario(result.input)}`,
       ordered_by: result.ordered_by,
       introduction: page.intro,
       result,

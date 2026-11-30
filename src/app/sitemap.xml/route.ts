@@ -11,7 +11,7 @@ import { researchSitemapEntries } from "@/lib/research-sitemap";
 const SOURCING_RELEASE_LASTMOD = "2026-09-30";
 function sourcingLastmod(loc: string): string {
   return loc === "https://netify.co.uk/sase-sd-wan-rfp-builder/"
-    || loc === `${SITE_URL}/shortlist/`
+    || loc === "https://netify.co.uk/marketplace/"
     || loc === `${SITE_URL}/best`
     || loc.startsWith(`${SITE_URL}/best/`)
     || loc.startsWith(`${SITE_URL}/alternatives/`)
@@ -57,15 +57,16 @@ export async function GET() {
   const research = researchSitemapEntries();
   const urls: { loc: string; priority: string; lastmod?: string | null }[] = [
     { loc: "https://netify.co.uk/sase-sd-wan-rfp-builder/", priority: "1.0" },
-    { loc: `${SITE_URL}/`, priority: "1.0" },
+    { loc: "https://netify.co.uk/marketplace/", priority: "1.0" },
+    { loc: "https://netify.co.uk/marketplace/managed-sd-wan/", priority: "0.9" },
+    { loc: "https://netify.co.uk/marketplace/sd-wan-vendors/", priority: "0.9" },
+    { loc: "https://netify.co.uk/marketplace/sase-vendors/", priority: "0.9" },
+    { loc: "https://netify.co.uk/marketplace/data.json", priority: "0.5" },
+    { loc: "https://netify.co.uk/marketplace/prices.csv", priority: "0.5" },
+    { loc: "https://netify.co.uk/marketplace/cite.bib", priority: "0.4" },
     { loc: `${SITE_URL}/how-it-works`, priority: "0.9" },
     { loc: `${SITE_URL}/for-suppliers`, priority: "0.8" },
-    { loc: `${SITE_URL}/shortlist/`, priority: "1.0" },
-    { loc: `${SITE_URL}/shortlist/cite.bib`, priority: "0.5" },
     { loc: `${SITE_URL}/shortlist/research-methodology/`, priority: "0.7" },
-    { loc: `${SITE_URL}/shortlist/sd-wan-vendors/`, priority: "0.9" },
-    { loc: `${SITE_URL}/shortlist/sase-vendors/`, priority: "0.9" },
-    { loc: `${SITE_URL}/shortlist/managed-sd-wan/`, priority: "0.9" },
     // /workspace/ and the wizard's entry surfaces 301 now (One Door,
     // 23 Jul 2026): a sitemap must never list redirecting URLs, so only
     // the serving research surfaces below remain.
@@ -90,7 +91,6 @@ export async function GET() {
     })),
     ...liveNotices,
     ...archivedNotices,
-    { loc: "https://netify.co.uk/marketplace/", priority: "0.9" },
     ...Object.keys(MARKETPLACE_EXAMPLES).map((slug) => ({ loc: `${SITE_URL}/examples/${slug}`, priority: "0.8" })),
     // The /best/ INDEX was missing while all 20 children were listed
     // (25 Jul): it is the hub Bing cites most from, so it belongs here.
