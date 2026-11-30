@@ -54,7 +54,7 @@ export default function ShortlistBuilder({ vendors, features, ukBuyerGuidance = 
     try {
       const params = applyComparisonHandoff(new URLSearchParams(), { providers: slugs, question, source: 'shared-comparison' });
       if (situation) params.set('uk_situation', situation);
-      await navigator.clipboard.writeText(`${location.origin}/sase/shortlist/?${params}#comparison-workspace`);
+      await navigator.clipboard.writeText(`${location.origin}/marketplace/?${params}#comparison-workspace`);
       setCopied(true);
     } catch { setError('The link could not be copied. You can still continue with your project.'); }
   }

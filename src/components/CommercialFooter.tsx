@@ -53,9 +53,9 @@ const ORIGINAL_FOOTER_COLUMNS: { title: string; links: { label: string; href: st
   {
     title: "Providers and comparisons",
     links: [
-      { label: "Build your shortlist", href: "/sase/shortlist/" },
+      { label: "Build your shortlist", href: "/marketplace/" },
       { label: "Provider research directory", href: "/marketplace/" },
-      { label: "Provider comparison engine", href: "/sase/shortlist/#comparison-workspace" },
+      { label: "Provider comparison engine", href: "/marketplace/#comparison-workspace" },
       { label: "Best providers by sector", href: "/sase/best/" },
       { label: "What the market is buying", href: "/sase/demand/" },
       { label: "AI assistant connector", href: "/sase/connector/" },

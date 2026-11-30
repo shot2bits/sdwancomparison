@@ -35,7 +35,7 @@ export default function PeplinkAlternatives() {
       <h2 className="text-xl mb-3">Turn your requirements into a project</h2>
       <p className="mb-4">{SOURCING_DESCRIPTION}</p>
       <Link href="https://netify.co.uk/sase-sd-wan-rfp-builder/">Start or review your project</Link>
-      <p className="mt-3"><Link href="/shortlist/">Explore the public provider directory</Link></p>
+      <p className="mt-3"><Link href="/marketplace/">Explore the public provider directory</Link></p>
     </section>
   </div>;
 }

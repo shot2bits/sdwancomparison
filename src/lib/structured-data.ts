@@ -5,7 +5,7 @@
 
 export const SITE_URL =
   "https://netify.co.uk/sase";
-const SHORTLIST_URL = `${SITE_URL}/shortlist/`;
+const SHORTLIST_URL = `https://netify.co.uk/marketplace/`;
 
 export function getOrganizationSchema() {
   return {

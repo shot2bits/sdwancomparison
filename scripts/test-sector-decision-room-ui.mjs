@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-const dom=new JSDOM('<!doctype html><html><body></body></html>',{url:'https://netify.co.uk/sase/shortlist/'});
+const dom=new JSDOM('<!doctype html><html><body></body></html>',{url:'https://netify.co.uk/marketplace/'});
 for(const key of ['window','document','HTMLElement','Element','MutationObserver','Event','CustomEvent'])globalThis[key]=dom.window[key];
 Object.defineProperty(globalThis,'navigator',{value:dom.window.navigator,configurable:true});globalThis.IS_REACT_ACT_ENVIRONMENT=true;
 const React=await import('react');globalThis.React=React;

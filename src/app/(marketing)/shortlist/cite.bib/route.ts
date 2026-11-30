@@ -7,7 +7,7 @@ export async function GET() {
   title = {Netify SASE and SD-WAN Provider Capability Matrix},
   year = {2026},
   version = {${GOVERNED_SHORTLIST_CONTRACT_VERSION}},
-  url = {https://netify.co.uk/sase/shortlist/},
+  url = {https://netify.co.uk/marketplace/},
   note = {30 providers assessed across 40 capabilities. Last reviewed ${reviewed}.}
 }\n`;
 

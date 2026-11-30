@@ -8,10 +8,10 @@ import { SITE_URL, getBreadcrumbSchema } from "./structured-data";
 export function shortlistSchema(
   vendors: ShortlistVendor[],
   h1?: string,
-  path = "/shortlist/",
+  path = "/marketplace/",
 ) {
   const entity = shortlistEntity(vendors, h1);
-  const url = `${SITE_URL}${path}`;
+  const url = path.startsWith("/marketplace") ? `https://netify.co.uk${path}` : `${SITE_URL}${path}`;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -57,7 +57,7 @@ export function shortlistSchema(
           name: "Netify",
           url: "https://netify.co.uk/",
         },
-        url: `${SITE_URL}/shortlist/data.json`,
+        url: `https://netify.co.uk/marketplace/data.json`,
         dateModified: entity.reviewed_at,
         isBasedOn: `${SITE_URL}/shortlist/research-methodology/`,
       },

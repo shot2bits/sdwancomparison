@@ -67,7 +67,7 @@ function recommend(a: Answer): { path: string; href: string; cta: string; why: s
   if (a.urgency === "shortlist" && a.knowledge !== "vague") {
     return {
       path: "Start with a shortlist",
-      href: "/sase/shortlist/",
+      href: "/marketplace/",
       cta: "Build a shortlist",
       why: "Your requirement is defined enough to grade vendors against it. Build a shortlist from Netify's evidence-graded dataset, then publish an RFI or RFP to engage them.",
     };
@@ -125,7 +125,7 @@ export default function RouteDiagnosis() {
           <p className="mt-3 text-xs text-[var(--ink-500)]">
             All routes stay open: <a href="/sase/opportunities/new/" className="underline">publish an RFI</a> ·{" "}
             <a href="https://netify.co.uk/" className="underline">build an RFP</a> ·{" "}
-            <a href="/sase/shortlist/" className="underline">build a shortlist</a> ·{" "}
+            <a href="/marketplace/" className="underline">build a shortlist</a> ·{" "}
             <a href="/sase/opportunities/board/" className="underline">browse the board</a>
           </p>
         </div>

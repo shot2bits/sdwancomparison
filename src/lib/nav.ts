@@ -87,7 +87,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: "SASE providers", href: "/sase/vendors/" },
       { label: "SD-WAN providers", href: "/sd-wan/" },
       { label: "Managed service providers", href: "/marketplace/" },
-      { label: "Shortlist builder", href: "/sase/shortlist/" },
+      { label: "Shortlist builder", href: "/marketplace/" },
       { label: "Demand Index", href: "/sase/demand/" },
       { label: "Vendor comparisons", href: "/vendor-comparison/" },
     ],
@@ -141,7 +141,7 @@ export const ACCOUNT: NavLink = { label: "My account", href: "/sase/account/" };
 // 2026 (W0 slice 3) it opens the Live Sourcing Workspace, the one door
 // for security, SASE and SD-WAN; the Describe wizard remains reachable
 // from the Get quotes group and the workspace's builder link.
-export const NAV_CTA: NavLink = { label: "Prepare a sourcing plan", href: "/sase/shortlist/" };
+export const NAV_CTA: NavLink = { label: "Prepare a sourcing plan", href: "/marketplace/" };
 
 /* ── The intent navigation (the final architecture, 23 Jul, Robert's
  * "Please implement"), re-cut on the AI evidence 25 Jul: Find suppliers and
@@ -152,7 +152,7 @@ export const NAV_CTA: NavLink = { label: "Prepare a sourcing plan", href: "/sase
  * citations, SSE 3,823) instead of four form prefills; For partners becomes
  * Partner programmes led by programme TYPES with BT as one entry; and
  * /sd-wan-provider-and-vendor-comparison/ leaves the menu because it 301s to
- * /sase/shortlist/, which the menu now links directly. THE TWIN of the main
+ * /marketplace/, which the menu now links directly. THE TWIN of the main
  * repo's components/mega-nav.tsx MEGA_DATA: keep the two in sync item for
  * item. UNION LINE held: nothing the old menu reached became unreachable.
  * Five groups labelled by buyer intent; item labels

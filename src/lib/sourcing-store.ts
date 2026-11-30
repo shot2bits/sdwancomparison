@@ -287,7 +287,7 @@ export async function confirmSourcingRequest(id: string, token: string) {
       }),
       rankedVendorSlugs: r.request.recipients.map((p) => p.slug),
       requirementText: `${b.supplier_brief}\nRemote users: ${b.remote_users}. Timing: ${b.when}.`,
-      sourceUrl: `${SITE_URL}/shortlist/`,
+      sourceUrl: `https://netify.co.uk/marketplace/`,
     });
     entrance.buyer_input = {
       ...entrance.buyer_input,

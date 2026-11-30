@@ -63,7 +63,7 @@ export default function CompareIndexPage() {
         </p>
         <div className="mt-5 flex gap-3 flex-wrap">
           <Link
-            href="/shortlist/"
+            href="/marketplace/"
             className="inline-flex items-center gap-2 px-4 py-2.5 bg-amber-500 text-zinc-950 font-medium no-underline hover:bg-amber-400 transition-colors rounded-full text-sm"
           >
             Build your own shortlist →

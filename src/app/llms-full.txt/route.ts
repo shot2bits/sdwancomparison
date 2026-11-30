@@ -59,7 +59,8 @@ export async function GET() {
   }
   sections.push("");
   sections.push(`Netify Demand Index (live, anonymised marketplace demand by sector and technology): ${SITE_URL}/demand?utm_source=ai_assistant&utm_medium=llms · twin: ${SITE_URL}/demand/data.json`);
-  sections.push(`Interactive shortlist builder: ${SITE_URL}/shortlist/?utm_source=ai_assistant&utm_medium=llms (open research and private sourcing; supplier contact requires buyer approval)`);
+  sections.push(`Published prices and provider record: https://netify.co.uk/marketplace/?utm_source=ai_assistant&utm_medium=llms`);
+  sections.push(`Price file: https://netify.co.uk/marketplace/prices.csv`);
   sections.push(`MCP server: POST ${SITE_URL}/api/mcp/ (tools: ${coreDiscoveryEnabled()?'list_providers, get_provider_evidence, get_research, create_project, get_project_readiness, get_price_lines, prepare_pricing_request':'build_sase_shortlist, list_sase_features, list_sase_vendors, get_sase_vendor_profile'})`);
 
   return new Response(sections.join("\n"), {

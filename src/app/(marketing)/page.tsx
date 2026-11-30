@@ -40,7 +40,7 @@ export default function Home() {
         <p id="page-subhead" className="text-lg text-[var(--ink-700)] mb-8 max-w-2xl">
           {SOURCING_DESCRIPTION}
         </p>
-        <Link href="/shortlist/" className="inline-block rounded-full bg-amber-500 px-6 py-3 font-medium mb-6">Research providers and prepare your sourcing request</Link>
+        <Link href="/marketplace/" className="inline-block rounded-full bg-amber-500 px-6 py-3 font-medium mb-6">Research providers and prepare your sourcing request</Link>
         <HomeHeroForm />
         <ol className="mt-8 mb-0 flex list-none flex-wrap items-center gap-x-2 gap-y-1 p-0 text-sm text-[var(--ink-600)]">
           <li>1. Describe your project</li>

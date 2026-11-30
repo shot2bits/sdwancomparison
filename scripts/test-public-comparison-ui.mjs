@@ -5,7 +5,7 @@ try {
  for (const width of [1280, 390]) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   const errors = []; page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('http://localhost:3107/sase/shortlist/?compare=bt-business,vodafone-business,fortinet');
+  await page.goto('http://localhost:3107/marketplace/?compare=bt-business,vodafone-business,fortinet');
   await page.locator('#comparison-table th').filter({ hasText: 'Fortinet' }).waitFor();
   assert.equal(await page.locator('#comparison-table thead th').count(), 4);
   await page.getByLabel('Provider 3', { exact: true }).selectOption('');

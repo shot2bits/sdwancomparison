@@ -46,7 +46,7 @@ assert(future.includes('data-pf-profile-record="future-provider"'));
 const malicious = structuredClone(extra);malicious.provider.display_name='<script>bad()</script>';
 assert(!renderToStaticMarkup(<Catalogue providers={[malicious]} />).includes('<script>bad()'));
 for (const path of ['/sd-wan-for-healthcare/','/sd-wan-sase-for-manufacturing/','/sd-wan-sase-for-retail/','/sd-wan-sase-for-financial-services/']) assert(page.querySelector(`a[href="https://netify.co.uk${path}"]`));
-assert(!html.includes('/sase/shortlist/sector/'));
+assert(!html.includes('/marketplace/sector/'));
 const legacy = new JSDOM(await (await fetch(origin + '/locations/', {headers:{connection:'close'}})).text()).window.document;
 assert(!legacy.querySelector('#provider-first-entrance'), 'Original location preview must remain unchanged');
 for (const id of ['ns-living-rfp','ns-buying-workspace','ns-project-room']) assert(page.getElementById(id), id);

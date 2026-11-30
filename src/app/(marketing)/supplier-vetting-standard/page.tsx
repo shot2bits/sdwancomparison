@@ -62,7 +62,7 @@ export default function SupplierVettingStandardPage() {
             The comparison dataset behind matching holds per-vendor capability evaluations with evaluation
             dates and named sources. Vendors and service providers are matched to opportunities from this dataset,
             not from self-description. The dataset and its sources are public on the{" "}
-            <Link href="/shortlist/" className="underline">vendor comparison</Link>.
+            <Link href="/marketplace/" className="underline">vendor comparison</Link>.
           </p>
         </div>
         <div>

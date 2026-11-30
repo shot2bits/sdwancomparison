@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
-const dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'https://fixture.test/sase/shortlist/' });
+const dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'https://fixture.test/marketplace/' });
 for (const key of ['window', 'document', 'HTMLElement', 'HTMLFormElement', 'Event', 'CustomEvent', 'MutationObserver', 'Element']) globalThis[key] = dom.window[key];
 Object.defineProperty(globalThis, 'navigator', { value: dom.window.navigator, configurable: true });
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;

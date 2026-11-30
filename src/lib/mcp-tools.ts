@@ -63,17 +63,17 @@ async function callPublicMcpTool(name: string, args: unknown): Promise<unknown> 
       // own defaults so the address decodes to the state that recomputes
       // this result.
       const scenario = encodeScenario({ ...DEFAULT_INPUT, ...((args ?? {}) as Partial<ShortlistInput>) } as ShortlistInput);
-      const resumeUrl = `${SITE_URL}/shortlist/${scenario ? `?${scenario}` : ""}`;
+      const resumeUrl = `https://netify.co.uk/marketplace/${scenario ? `?${scenario}` : ""}`;
       const engineUrl = `${new URL("/sase-sd-wan-rfp-builder/", SITE_URL)}?journey=find_providers${scenario ? `&${scenario}` : ""}`;
       return {
         ...result,
         engine_url: engineUrl,
-        sourcing_handoff:{tool:'prepare_sourcing_plan',endpoint:`${SITE_URL}/api/mcp/`,website_url:`${SITE_URL}/shortlist/#sourcing-brief`,requires_publication:false,requires_supplier_consent:true,fallback:'If prepare_sourcing_plan is not exposed by the installed connector, continue at website_url. Do not substitute a public opportunity or supplier invitation.'},
+        sourcing_handoff:{tool:'prepare_sourcing_plan',endpoint:`${SITE_URL}/api/mcp/`,website_url:'https://netify.co.uk/marketplace/',requires_publication:false,requires_supplier_consent:true,fallback:'If prepare_sourcing_plan is not exposed by the installed connector, continue at website_url. Do not substitute a public opportunity or supplier invitation.'},
         resume_url: resumeUrl,
         _meta: {
-          canonicalUrl: `${SITE_URL}/shortlist/`,
+          canonicalUrl: "https://netify.co.uk/marketplace/",
           resume_url: resumeUrl,
-          note: "Research and named evidence matches are open. Use prepare_sourcing_plan to prepare a sourcing request; approve named recipients before requesting supplier engagement.",
+          note: "Research and named evidence matches are open. Published prices are on the marketplace record. Use prepare_sourcing_plan to prepare a sourcing request; approve named recipients before requesting supplier engagement.",
         },
       };
     }
@@ -86,7 +86,7 @@ async function callPublicMcpTool(name: string, args: unknown): Promise<unknown> 
           ai: ["ai_driven_operations", "ai_security_analytics", "ai_assistant"],
           other: ["disaster_recovery", "deployment_speed"],
         },
-        _meta: { canonicalUrl: `${SITE_URL}/shortlist/` },
+        _meta: { canonicalUrl: "https://netify.co.uk/marketplace/" },
       };
     case "list_sase_vendors":
       return {
@@ -135,15 +135,15 @@ async function callPublicMcpTool(name: string, args: unknown): Promise<unknown> 
         question: (input.question ?? "").slice(0, 1000),
         source: "mcp",
       });
-      const resumeUrl = `${SITE_URL}/shortlist/?${params.toString()}#comparison-workspace`;
+      const resumeUrl = `https://netify.co.uk/marketplace/?${params.toString()}#providers`;
       const engineUrl = `${new URL("/sase-sd-wan-rfp-builder/", SITE_URL)}?${params.toString()}#comparison-workspace`;
       return {
         ...comparison,
         engine_url: engineUrl,
-        sourcing_handoff:{tool:'prepare_sourcing_plan',endpoint:`${SITE_URL}/api/mcp/`,website_url:`${SITE_URL}/shortlist/#sourcing-brief`,requires_publication:false,requires_supplier_consent:true,fallback:'If prepare_sourcing_plan is not exposed by the installed connector, continue at website_url. Do not substitute a public opportunity or supplier invitation.'},
+        sourcing_handoff:{tool:'prepare_sourcing_plan',endpoint:`${SITE_URL}/api/mcp/`,website_url:'https://netify.co.uk/marketplace/',requires_publication:false,requires_supplier_consent:true,fallback:'If prepare_sourcing_plan is not exposed by the installed connector, continue at website_url. Do not substitute a public opportunity or supplier invitation.'},
         resume_url: resumeUrl,
         _meta: {
-          canonicalUrl: `${SITE_URL}/shortlist/`,
+          canonicalUrl: "https://netify.co.uk/marketplace/",
           resume_url: resumeUrl,
           note: "The human workspace uses this same deterministic comparison result and can continue with contextual questions.",
         },
@@ -353,7 +353,7 @@ const ATTRIBUTION_BASE = "Netify SD-WAN and SASE vendor comparison";
 
 /** Shared attribution line so every verb answer can be quoted with a name and a date. */
 function attributionFor(verifiedOn: string): string {
-  return `${ATTRIBUTION_BASE}, verified ${verifiedOn}, netify.co.uk/sase/shortlist`;
+  return `${ATTRIBUTION_BASE}, verified ${verifiedOn}, netify.co.uk/marketplace`;
 }
 
 export function verifyClaim(args: unknown, liveVendors?: ShortlistVendor[]): unknown {
@@ -489,6 +489,11 @@ export function explainShortlist(args: unknown, shortlist?: ShortlistVendor[]): 
   return {
     requires_publication: true,
     evidence: buildComparison(shortlist ?? [], [slugA, slugB], FEATURES),
+    marketplace_url: "https://netify.co.uk/marketplace/",
+    provider_urls: {
+      a: `https://netify.co.uk/marketplace/#provider-${slugA}`,
+      b: `https://netify.co.uk/marketplace/#provider-${slugB}`,
+    },
     next_step: "Use get_unlocked_matches with an authorised published project for computed fit and rankings.",
   };
 }

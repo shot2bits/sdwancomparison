@@ -94,7 +94,7 @@ export default async function BestPage({ params }: Props) {
 
   const result = publicProviderEvidence((await getLiveShortlistDataset()).vendors, page.input);
   const entity = shortlistEntity(result.shortlist,page.h1);
-  const builderUrl = `/shortlist?${encodeScenario(result.input)}`;
+  const builderUrl = `/marketplace?${encodeScenario(result.input)}`;
   const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",

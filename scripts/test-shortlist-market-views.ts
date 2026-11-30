@@ -39,7 +39,7 @@ assert.match(page, /<BuyerDecisionGuide/);
 assert.match(page, /buildShortlistMarketView\(live.vendors,view\)/);
 assert.match(jsonTwin, /market_views/);
 assert.match(csvTwin, /parseShortlistMarketView/);
-assert.match(page, /`\/shortlist\/\$\{view\}\//);
+assert.match(page, /`\/marketplace\/\$\{view\}\//);
 assert.ok(![page, component].join("\n").includes("—"), "new shortlist interface must not contain em dashes");
 
 const {shortlistViewMetadata}=await import('../src/lib/shortlist-market-views');

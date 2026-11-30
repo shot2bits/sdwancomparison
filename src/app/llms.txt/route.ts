@@ -23,9 +23,13 @@ ${COMMISSION_DESCRIPTION}
 ${RESEARCH_METRIC_METHOD}
 Methodology: ${SITE_URL}/shortlist/research-methodology/
 
-Research: ${SITE_URL}/shortlist/data.json
-Service: ${SITE_URL}/shortlist/
-Market Record: ${SITE_URL}/shortlist/market-record.json/
+Research: https://netify.co.uk/marketplace/data.json
+Published prices: https://netify.co.uk/marketplace/prices.csv
+Provider record: https://netify.co.uk/marketplace/
+Managed SD-WAN: https://netify.co.uk/marketplace/managed-sd-wan/
+SD-WAN vendors: https://netify.co.uk/marketplace/sd-wan-vendors/
+SASE vendors: https://netify.co.uk/marketplace/sase-vendors/
+Market Record: https://netify.co.uk/marketplace/market-record.json
 MCP: ${SITE_URL}/api/mcp/
 Connect your AI agent (setup for Claude, ChatGPT, Cursor and other MCP clients): ${SITE_URL}/connector/
 Server card: ${SITE_URL}/.well-known/mcp.json

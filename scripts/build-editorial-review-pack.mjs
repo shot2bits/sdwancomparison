@@ -1,5 +1,5 @@
 import {writeFile,readFile} from 'node:fs/promises';
-const response=await fetch('https://netify.co.uk/sase/shortlist/data.json/');
+const response=await fetch('https://netify.co.uk/marketplace/data.json/');
 if(!response.ok)throw Error(`Public dataset failed: ${response.status}`);
 const data=await response.json();
 if(data.vendors?.length!==30 || new Set(data.vendors.map(v=>v.slug)).size!==30)throw Error('Expected all 30 distinct providers');

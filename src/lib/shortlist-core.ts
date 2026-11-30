@@ -7,7 +7,7 @@ import type {SectorSignoff} from "./sector-signoff";
  *  - the page client island (ShortlistBuilder)
  *  - the MCP tool at /api/mcp/
  *  - the Claude agent at /api/agent/
- *  - the JSON twin at /shortlist/data.json
+ *  - the JSON twin at /marketplace/data.json
  *
  * Keep these consumers in lockstep. If you change scoring here, every
  * surface changes together, which is the point.

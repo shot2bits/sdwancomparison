@@ -18,6 +18,7 @@ import { RESEARCH } from "@/lib/workbook-research";
 import { GOVERNED_SHORTLIST_CONTRACT_VERSION } from "@/lib/governed-provider-catalogue";
 import { getLiveShortlistDataset, LIVE_SHORTLIST_CONTRACT_VERSION } from "@/lib/live-shortlist";
 import { createHash } from "node:crypto";
+import { publishedPriceRows, pricingModelNotesFor, MARKETPLACE_HOME, PRICING_MODEL_CHECKED } from "@/lib/marketplace-public";
 import { buildShortlistMarketView, SHORTLIST_VIEW_CONTRACT_VERSION, SHORTLIST_VIEW_KEYS, SHORTLIST_VIEWS } from "@/lib/shortlist-market-views";
 
 /**
@@ -33,7 +34,7 @@ export async function GET(request: Request) {
 
   const generatedAt = new Date().toISOString();
   const payload = {
-      page: `${SITE_URL}/shortlist/`,
+      page: MARKETPLACE_HOME,
       title: entity.h1,
       description: entity.count_sentence,
       publisher: "Netify Group Limited",
@@ -85,15 +86,19 @@ export async function GET(request: Request) {
         label: SHORTLIST_VIEWS[view].label,
         title: SHORTLIST_VIEWS[view].title,
         answer: SHORTLIST_VIEWS[view].answer,
-        url: view === "all" ? `${SITE_URL}/shortlist/` : `${SITE_URL}/shortlist/${view}/`,
+        url: view === "all" ? MARKETPLACE_HOME : `${MARKETPLACE_HOME}${view}/`,
         providers: buildShortlistMarketView(vendors, view).map(v=>({...v,...bestFor(v),editorial:approvedEditorialReview(v),uk_status:ukStatus(v)})),
       }])),
       service: {description:SOURCING_DESCRIPTION,commission:COMMISSION_DESCRIPTION, response_target:SOURCING_TARGET, response_panel:panel.map(publicPanelMember), research_requires_identity:false, supplier_disclosure_requires_recipient_consent:true},
-      market_record:`${SITE_URL}/shortlist/market-record.json/`,
-      interactiveSurfaces: [{id:'sourcing',kind:'sourcing-service',url:`${SITE_URL}/shortlist/`,description:SOURCING_DESCRIPTION}, {id:'mcp-server',kind:'mcp',url:`${SITE_URL}/api/mcp/`,tools:PUBLIC_SOURCING_TOOLS,description:'Open research and request-specific sourcing actions. No account or publication prerequisite. Supplier disclosure requires confirmed buyer identity and recipient consent.'}],
+      published_prices: publishedPriceRows(),
+      pricing_model_notes: pricingModelNotesFor(vendors.map((provider) => provider.slug)),
+      pricing_model_checked: PRICING_MODEL_CHECKED,
+      market_record:`${MARKETPLACE_HOME}market-record.json`,
+      interactiveSurfaces: [{id:'published-prices',kind:'reference',url:MARKETPLACE_HOME,description:'Published list prices and the provider record.'}, {id:'mcp-server',kind:'mcp',url:`${SITE_URL}/api/mcp/`,tools:PUBLIC_SOURCING_TOOLS,description:'Open research tools. Supplier disclosure requires confirmed buyer identity and recipient consent.'}],
       distributions: {
-        json: `${SITE_URL}/shortlist/data.json`,
-        csv: `${SITE_URL}/shortlist/data.csv`,
+        json: `${MARKETPLACE_HOME}data.json`,
+        csv: `${MARKETPLACE_HOME}data.csv`,
+        prices_csv: `${MARKETPLACE_HOME}prices.csv`,
       },
   };
   const body = JSON.stringify(publicEvidenceOutput(payload));

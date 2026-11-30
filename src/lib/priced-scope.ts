@@ -137,7 +137,7 @@ export function approveTestPricingRequest(value:PricingRequest,principal:Pricing
  r.approvedAt=now.toISOString();r.approvedBy=principal.buyerId;r.dispatch='test_recorded';
  r.introductions=r.recipients.map(p=>({supplierId:p.supplierId,at:r.approvedAt!,scopeHash:r.scopeHash,environment:'test'}));return r;
 }
-export function buyerPricingRequestView(r:PricingRequest){return {publisher:'Netify',contract:PRICED_SCOPE_VERSION,generatedAt:new Date().toISOString(),projectId:r.projectId,projectUrl:r.environment==='live'?'/sase/project/'+encodeURIComponent(r.projectId)+'/':null,projectEntryUrl:'/sase/shortlist/',environment:r.environment,
+export function buyerPricingRequestView(r:PricingRequest){return {publisher:'Netify',contract:PRICED_SCOPE_VERSION,generatedAt:new Date().toISOString(),projectId:r.projectId,projectUrl:r.environment==='live'?'/sase/project/'+encodeURIComponent(r.projectId)+'/':null,projectEntryUrl:'/marketplace/',environment:r.environment,
  dispatch:r.dispatch,scopeRevision:r.scope.revision,scopeHash:r.scopeHash,recipients:r.recipients.map(({contact,...publicRecipient})=>({...publicRecipient,asked:r.dispatch==='test_recorded'?'test only, not sent':'not asked',responseDueAt:r.dispatch==='not_sent'?null:publicRecipient.responseDueAt})),
  lines:r.scope.lines.map(l=>({...l,label:'awaiting supplier' as const})),notice:r.dispatch==='test_recorded'?'Test request recorded locally. No supplier was contacted.':'No supplier has been asked. Review and approve the recipients and scope.'};}
 

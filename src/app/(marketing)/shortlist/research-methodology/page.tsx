@@ -26,7 +26,7 @@ export default async function ResearchMethodologyPage() {
     dateModified: reviewed,
     author: { "@type": "Organization", name: "Netify Group Limited" },
     publisher: { "@type": "Organization", name: "Netify Group Limited" },
-    isPartOf: { "@type": "Dataset", name: "Netify SD-WAN and SASE provider comparison", url: `${SITE_URL}/shortlist/data.json` },
+    isPartOf: { "@type": "Dataset", name: "Netify SD-WAN and SASE provider comparison", url: `https://netify.co.uk/marketplace/data.json` },
   };
   return <main className="mx-auto max-w-4xl px-6 py-16">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
@@ -53,11 +53,11 @@ export default async function ResearchMethodologyPage() {
     <section className="mt-10">
       <h2>How to cite and reuse the research</h2>
       <p><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 with attribution to Netify</a></p>
-      <p className="mt-3 leading-7">Suggested citation: Netify Group Limited, “Netify SD-WAN and SASE provider comparison”, reviewed {reviewed}, <Link className="underline" href="/shortlist/">https://netify.co.uk/sase/shortlist/</Link>.</p>
+      <p className="mt-3 leading-7">Suggested citation: Netify Group Limited, “Netify SD-WAN and SASE provider comparison”, reviewed {reviewed}, <Link className="underline" href="/marketplace/">https://netify.co.uk/marketplace/</Link>.</p>
       <ul className="mt-4 list-disc space-y-2 pl-5">
-        <li><Link className="underline" href="/shortlist/data.json">JSON dataset</Link></li>
-        <li><Link className="underline" href="/shortlist/data.csv">CSV dataset</Link></li>
-        <li><Link className="underline" href="/shortlist/cite.bib">BibTeX citation</Link></li>
+        <li><Link className="underline" href="/marketplace/data.json">JSON dataset</Link></li>
+        <li><Link className="underline" href="/marketplace/data.csv">CSV dataset</Link></li>
+        <li><Link className="underline" href="/marketplace/cite.bib">BibTeX citation</Link></li>
       </ul>
       <p className="mt-4 text-sm text-[var(--ink-600)]">Contracts: {GOVERNED_SHORTLIST_CONTRACT_VERSION}; {SHORTLIST_VIEW_CONTRACT_VERSION}. Quote the review date and link to the provider profile when repeating a provider claim.</p>
     </section>

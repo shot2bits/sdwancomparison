@@ -28,7 +28,7 @@ import "./buyer-profiles.css";
 export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const entity = shortlistEntity((await getLiveShortlistDataset()).vendors);
-  return { title: {absolute: "Compare SD-WAN and SASE providers by sector | Netify"}, description: `Compare ${entity.counts.providers} researched SD-WAN and SASE providers against your sector challenges. Download a decision pack with evidence, qualifications and supplier questions.`, alternates: {canonical: `${SITE_URL}/shortlist/`} };
+  return { title: {absolute: "Compare SD-WAN and SASE providers by sector | Netify"}, description: `Compare ${entity.counts.providers} researched SD-WAN and SASE providers against your sector challenges. Download a decision pack with evidence, qualifications and supplier questions.`, alternates: {canonical: `https://netify.co.uk/marketplace/`} };
 }
 export default async function ShortlistPage({
   searchParams,
@@ -43,11 +43,11 @@ export default async function ShortlistPage({
   const buyerProfiles = view === "all";
   const entity = shortlistEntity(vendors,view === "all" ? undefined : SHORTLIST_VIEWS[view].title);
   const faqs = shortlistFaqs(vendors);
-  const schemas = [shortlistSchema(vendors,entity.h1,view === "all" ? "/shortlist/" : `/shortlist/${view}/`)];
+  const schemas = [shortlistSchema(vendors,entity.h1,view === "all" ? "/marketplace/" : `/marketplace/${view}/`)];
   if(view === "all") return <div>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(shortlistSchema(vendors,"Compare SD-WAN and SASE providers by sector")).replace(/</g,"\\u003c")}}/>
     <SectorComparison initialSector={typeof query.sector === "string" ? query.sector : typeof query.s === "string" ? query.s : undefined} providerCount={vendors.length}/>
-    <section className="sector-tool sc-section"><h2>Research method and supplier engagement</h2><p className="sc-small">Comparisons use the published provider evidence, preserving source qualifications and review dates. Mandatory requirements, conditional support and unanswered questions remain separate. Provider availability, pricing and your specific design must be confirmed.</p><p><a href="/sase/shortlist/research-methodology/">Read the research methodology</a> · <a href="/sase/shortlist/data.json">Published research dataset</a></p>
+    <section className="sector-tool sc-section"><h2>Research method and supplier engagement</h2><p className="sc-small">Comparisons use the published provider evidence, preserving source qualifications and review dates. Mandatory requirements, conditional support and unanswered questions remain separate. Provider availability, pricing and your specific design must be confirmed.</p><p><a href="/sase/shortlist/research-methodology/">Read the research methodology</a> · <a href="/marketplace/data.json">Published research dataset</a></p>
     <details id="supplier-discussions"><summary>Discuss your project with Netify or request supplier proposals</summary><SourcingEntrance showProductFocus buyerProfiles features={FEATURES.map(({id,name})=>({id,name}))} vendors={vendors.map(v=>publicEvidenceOutput({...v,...bestFor(v),editorial:approvedEditorialReview(v)}))} initialSector={typeof query.sector === "string" ? query.sector : undefined}/></details></section>
   </div>;
   return (
@@ -124,8 +124,8 @@ export default async function ShortlistPage({
       <section id="market-record">
         <h2>Market Record</h2>
         <p>Buyer-approved anonymous sourcing outcomes, including declines and incomplete outcomes.</p>
-        {outcomes === null ? <p>The Market Record is temporarily unavailable. Please try again later.</p> : outcomes.length === 0 ? <p>No approved outcome records have been published yet.</p> : outcomes.map(record => <div key={record.id}><MarketOutcomeView record={record}/><a href={`/sase/shortlist/outcomes/${record.id}/`}>Read this outcome</a></div>)}
-        <a href="/sase/shortlist/market-record.json/">
+        {outcomes === null ? <p>The Market Record is temporarily unavailable. Please try again later.</p> : outcomes.length === 0 ? <p>No approved outcome records have been published yet.</p> : outcomes.map(record => <div key={record.id}><MarketOutcomeView record={record}/><a href={`/marketplace/outcomes/${record.id}/`}>Read this outcome</a></div>)}
+        <a href="/marketplace/market-record.json/">
           Read the record contract and feed
         </a>
       </section>

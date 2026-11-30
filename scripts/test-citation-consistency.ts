@@ -43,7 +43,7 @@ try {
  assert.equal(mcp.eligible_count,5);
  assert.equal(mcp.sourcing_handoff.requires_publication,false);
  assert.equal(mcp.sourcing_handoff.tool,'prepare_sourcing_plan');
- assert.equal(mcp.sourcing_handoff.website_url,'https://netify.co.uk/sase/shortlist/#sourcing-brief');
+ assert.equal(mcp.sourcing_handoff.website_url,'https://netify.co.uk/marketplace/');
  assert(mcp.matches.every((v:any)=>!v.summary.includes('weighted')));
 }finally{globalThis.fetch=originalFetch;}
 console.log('PASS older connector uses private sourcing fallback without a publication gate; null evidence accepted');

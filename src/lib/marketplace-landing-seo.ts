@@ -74,8 +74,8 @@ export function landingAnswers(){
    ...RESEARCH_SECTORS.map(s=>a(`/sase/research/sectors/${s.slug}/`,`${s.name}: providers with cited cases`)),
   ].join(' · ')}</p>`+
   `<h3 style="font-size:17px;margin:20px 0 6px">Research and RFP resources</h3><p style="margin:0">${[
-   a('/sase/shortlist/','SD-WAN and SASE provider shortlist'),a('/sase/shortlist/sd-wan-vendors/','SD-WAN vendors compared'),a('/sase/shortlist/sase-vendors/','SASE vendors compared'),a('/sase/shortlist/managed-sd-wan/','Managed SD-WAN providers compared'),
-   a('/sase/alternatives/bt-business/','BT alternatives'),a('/sase/rfp-builder/questions/','SASE and SD-WAN RFP question bank'),a('/sase/rfp-builder/sample-rfp/','Sample RFP'),a('/sase/shortlist/data.json','Research dataset (JSON)'),
+   a('/marketplace/','SD-WAN and SASE provider shortlist'),a('/marketplace/sd-wan-vendors/','SD-WAN vendors compared'),a('/marketplace/sase-vendors/','SASE vendors compared'),a('/marketplace/managed-sd-wan/','Managed SD-WAN providers compared'),
+   a('/sase/alternatives/bt-business/','BT alternatives'),a('/sase/rfp-builder/questions/','SASE and SD-WAN RFP question bank'),a('/sase/rfp-builder/sample-rfp/','Sample RFP'),a('/marketplace/data.json','Research dataset (JSON)'),
   ].join(' · ')}</p></section>`;
 }
 

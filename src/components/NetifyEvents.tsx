@@ -216,7 +216,7 @@ export default function NetifyEvents() {
         fire('contact_click', { method: 'phone' });
         return;
       }
-      if (href.includes('/sase/shortlist/print') || href.includes('/shortlist/print')) {
+      if (href.includes('/marketplace/print') || href.includes('/marketplace/print')) {
         fire('shortlist_download');
         return;
       }

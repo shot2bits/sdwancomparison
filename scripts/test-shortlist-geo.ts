@@ -27,7 +27,7 @@ assert.match(page, /itemListOrder: "https:\/\/schema\.org\/ItemListOrderAscendin
 assert.match(page, /position: provider\.position/);
 assert.match(dataRoute, /ordered_by: PUBLIC_EVIDENCE_ORDER/);
 assert.doesNotMatch(dataRoute, /top_providers_at_balanced_setting:/);
-assert.match(dataRoute, /csv: `\$\{SITE_URL\}\/shortlist\/data\.csv`/);
+assert.match(dataRoute, /csv: `\$\{MARKETPLACE_HOME\}data\.csv`/);
 assert.match(csvRoute, /getLiveShortlistDataset/);
 assert.match(csvRoute, /GOVERNED_SHORTLIST_CONTRACT_VERSION/);
 assert.doesNotMatch(interfaceSource, /isDefaultView \? result\.shortlist\.slice\(0, 10\) : result\.shortlist/);
@@ -47,7 +47,7 @@ assert.doesNotMatch(workspaceTools, /https:\/\/netify\.co\.uk\/\?q=/);
 const dataset = getShortlistDatasetSchema(30, 40, "2026-09-01") as { keywords: string[]; distribution: Array<{ contentUrl: string }> };
 assert.ok(dataset.keywords.includes("SD-WAN providers"));
 assert.ok(dataset.keywords.includes("SD-WAN comparison"));
-assert.equal(dataset.distribution[0]?.contentUrl, "https://netify.co.uk/sase/shortlist/data.json");
+assert.equal(dataset.distribution[0]?.contentUrl, "https://netify.co.uk/marketplace/data.json");
 
 assert.equal(
   shortlistExcerpt("Suitability Matrix: Who Should Buy This", "Juniper Networks offer Mist AI with WAN Assurance."),
