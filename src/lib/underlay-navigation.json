@@ -15,12 +15,12 @@
     },
     {
       "label": "Buy BT Business",
-      "href": "/buy-bt/",
+      "href": "/tools/bt-cloud-voice-pricing-calculator/",
       "desc": "Source BT connectivity, voice, security and managed networks through Netify."
     },
     {
       "label": "Apply to resell BT",
-      "href": "/go/bt-reseller-application/",
+      "href": "/go/netify-application/",
       "desc": "Apply to Netify for the BT Business authorised-partner route."
     }
   ],
@@ -94,7 +94,7 @@
       },
       {
         "label": "Virgin / O2 Business provider profile",
-        "href": "/marketplace/virgin-media/",
+        "href": "/marketplace/virgin-media-o2/",
         "desc": "Provider research, connectivity capabilities and buying fit."
       }
     ]

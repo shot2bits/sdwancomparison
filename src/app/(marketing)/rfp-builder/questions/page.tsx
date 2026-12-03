@@ -206,7 +206,7 @@ export default function QuestionBankPage() {
           <a href="https://netify.co.uk/sase-sd-wan-rfp-builder/" className="underline">Build an SD-WAN or SASE RFP with these questions</a> ·{" "}
           <Link href="/rfp-builder/sample-rfp" className="underline">See a sample RFP built from the bank</Link> ·{" "}
           <Link href="/opportunities/new" className="underline">Post a project notice instead</Link> ·{" "}
-          Samples: <Link href="/rfp-builder/sample-rfp" className="underline">SASE sample RFP</Link> · <a href="https://netify.co.uk/sd-wan/sample-rfp/" className="underline">SD-WAN sample RFP</a>
+          Samples: <Link href="/rfp-builder/sample-rfp" className="underline">SASE sample RFP</Link> · <a href="https://netify.co.uk/sase/rfp-builder/sample-rfp/" className="underline">SD-WAN sample RFP</a>
         </p>
       </div>
     </div>

@@ -143,7 +143,7 @@ async function main() {
   expect((html.match(/<details\b/g) ?? []).length >= 5, "at least five <details> FAQ items are in the served HTML");
   expect(/<time dateTime="\d{4}-\d{2}-\d{2}">/.test(html), "visible review date carries a machine-readable dateTime");
   expect(html.includes('href="https://netify.co.uk/sase/rfp-builder/questions/"'), "links the question bank");
-  expect(html.includes('href="https://netify.co.uk/sase/rfp-builder/sample-rfp/"') && html.includes('href="https://netify.co.uk/sd-wan/sample-rfp/"'), "links both sample RFPs");
+  expect(html.includes('href="https://netify.co.uk/sase/rfp-builder/sample-rfp/"') && !html.includes('href="https://netify.co.uk/sd-wan/sample-rfp/"'), "links the sample RFP, not the retired SD-WAN sample URL");
 
   /* Schema */
   const schemas = ld(html);

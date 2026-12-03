@@ -240,7 +240,7 @@ export function capabilitiesDocument() {
     public_evidence: {
       question_bank: "https://netify.co.uk/sase/rfp-builder/questions/",
       question_data: "https://netify.co.uk/sase/question-bank.json",
-      manufacturing_example: "https://netify.co.uk/sase/examples/manufacturing-rfp/",
+      manufacturing_example: "https://netify.co.uk/sase/rfp-builder/sample-rfp/",
       manufacturing_data: "https://netify.co.uk/sase/examples/manufacturing-rfp/data.json",
       comparisons: "https://netify.co.uk/marketplace/",
       pricing_explained: "https://netify.co.uk/sase/pricing/",

@@ -65,7 +65,7 @@ export default function SignIn({ role, prompt, onAuthed, publishRfpId, circuitIn
     try {
       // Where sign-in was requested from: carried through the magic link so
       // the verify page can send the person straight back here afterwards.
-      const return_to = returnTo ?? (circuitIntent ? `/sase/circuit-pricing/?request=${encodeURIComponent(circuitIntent.id)}` : publishRfpId ? `/sase/rfp-builder/${publishRfpId}/?welcome=submitting` : sourcingReturnPath(window.location.search) ?? window.location.pathname + window.location.search);
+      const return_to = returnTo ?? (circuitIntent ? "/sase/pricing/" : publishRfpId ? `/sase/rfp-builder/${publishRfpId}/?welcome=submitting` : sourcingReturnPath(window.location.search) ?? window.location.pathname + window.location.search);
       const res = await fetch("/sase/api/auth/request", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, role, return_to, ...(projectSessionToken ? {project_session_token:projectSessionToken} : {}), ...(circuitIntent ? {circuit_intent:circuitIntent} : {}), attribution: firstTouch(), ...(role === "buyer" ? { bot_proof: { challenge, website } } : {}) }) });
       const data = await res.json();
       if (!res.ok) {

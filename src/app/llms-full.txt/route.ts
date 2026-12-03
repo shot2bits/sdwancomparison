@@ -21,7 +21,7 @@ export async function GET() {
     "",
     `Source: ${SITE_URL} · Publisher: Netify Group Limited (netify.co.uk) · Latest evidence record ${entity.reviewed_at}`,
     RESEARCH_METRIC_METHOD,
-    `Methodology: ${SITE_URL}/shortlist/research-methodology/. Public-source research is not hands-on product testing. Confirm project suitability and site serviceability with suppliers.`,
+    `Methodology: https://netify.co.uk/methodology/. Public-source research is not hands-on product testing. Confirm project suitability and site serviceability with suppliers.`,
     `Citation format: Netify, "<page title> (2026)", ${SITE_URL}/best/<slug>`,
     "",
   ];
@@ -29,7 +29,7 @@ export async function GET() {
   for (const page of BEST_PAGES) {
     const result = publicProviderEvidence(vendors, page.input);
     sections.push(`## ${page.title} (2026)`);
-    sections.push(`Canonical: ${SITE_URL}/best/${page.slug}`);
+    sections.push(`Canonical: ${page.canonicalOverride ?? `${SITE_URL}/best/${page.slug}/`}`);
     sections.push(result.criteria_summary);
     for (const v of result.shortlist) {
       sections.push(

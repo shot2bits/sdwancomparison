@@ -21,7 +21,7 @@ ${sourcingUndertaking()}
 ${COMMISSION_DESCRIPTION}
 
 ${RESEARCH_METRIC_METHOD}
-Methodology: ${SITE_URL}/shortlist/research-methodology/
+Methodology: https://netify.co.uk/methodology/
 
 Research: https://netify.co.uk/marketplace/data.json
 Provider catalogue: https://netify.co.uk/marketplace/providers.json

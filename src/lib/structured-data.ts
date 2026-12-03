@@ -20,21 +20,23 @@ export function getOrganizationSchema() {
 }
 
 export function getBreadcrumbSchema(pageName: string, pagePath: string) {
+  const pageUrl = pagePath.startsWith("http") ? pagePath : `${SITE_URL}${pagePath}`;
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name: pageName, item: `${SITE_URL}${pagePath}` },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://netify.co.uk/marketplace/" },
+      { "@type": "ListItem", position: 2, name: pageName, item: pageUrl },
     ],
   };
 }
 
 export function getSpeakableSchema(pagePath: string) {
+  const pageUrl = pagePath.startsWith("http") ? pagePath : `${SITE_URL}${pagePath}`;
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "@id": `${SITE_URL}${pagePath}#webpage`,
+    "@id": `${pageUrl}#webpage`,
     speakable: {
       "@type": "SpeakableSpecification",
       cssSelector: ["#page-h1", "#page-subhead"],

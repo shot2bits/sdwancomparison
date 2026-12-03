@@ -1,7 +1,7 @@
 import { VENDOR_INDEX_URL } from "@/lib/vendor-links";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BEST_PAGES, type BestPage } from "@/lib/best-pages";
+import { BEST_PAGES, bestPageHref, type BestPage } from "@/lib/best-pages";
 import { SITE_URL, getBreadcrumbSchema, getOrganizationSchema } from "@/lib/structured-data";
 
 /**
@@ -94,7 +94,7 @@ export default function BestIndexPage() {
               {group.pages.map((page) => (
                 <li key={page.slug}>
                   <Link
-                    href={`/best/${page.slug}/`}
+                    href={bestPageHref(page)}
                     className="block h-full rounded-xl border border-[var(--ink-200)] bg-[var(--paper-card,#fff)] p-5 no-underline transition-colors hover:border-[var(--ink-300,#d4d4d8)]"
                   >
                     <p className="font-medium text-[var(--ink-900)] leading-snug mb-2">{page.title}</p>

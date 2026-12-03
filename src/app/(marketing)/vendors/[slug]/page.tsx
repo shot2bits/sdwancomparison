@@ -147,7 +147,7 @@ export default async function VendorPage({ params }: Props) {
     "@type": "CreateAction",
     name: `Evaluate ${vendor.name} with a structured RFP`,
     description: `Netify's free RFP builder pre-loads ${vendor.name} for an evidence-graded evaluation against its closest alternatives, sent to matched vendors and service providers with responses side by side.`,
-    target: `${SITE_URL}/rfp-builder/new/?vendors=${vendor.slug}`,
+    target: `https://netify.co.uk/sase-sd-wan-rfp-builder/?vendors=${vendor.slug}`,
   };
 
   const faqLd = {

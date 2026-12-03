@@ -65,7 +65,7 @@ export function landingAnswers(){
   `<style>#ns-public-answers a{color:#1f6b4a}</style><h2 id="ns-public-answers-h" style="font-size:24px;margin:0 0 6px">About the Netify SD-WAN &amp; SASE Marketplace</h2>`+
   `<p style="margin:0 0 20px;color:#4d6b62">Free for buyers · No account needed to compare or build your RFP · Run by Netify, a BT Authorised Partner${latest?` · Provider evidence last reviewed ${esc(latest)}`:''}</p>`+
   LANDING_FAQS.map(f=>`<h3 style="font-size:17px;margin:20px 0 4px">${esc(f.q)}</h3><p style="margin:0">${esc(f.a)}</p>`).join('')+
-  `<h3 style="font-size:17px;margin:28px 0 6px">Best SD-WAN and SASE providers by sector</h3><p style="margin:0">${SECTORS.map(([n,s])=>a(`/sase/best/sd-wan-sase-providers-for-${s}/`,n)).join(' · ')}</p>`+
+  `<h3 style="font-size:17px;margin:28px 0 6px">Best SD-WAN and SASE providers by sector</h3><p style="margin:0">${SECTORS.map(([n,s])=>a(s==='financial-services'?'/sd-wan-sase-for-financial-services/':s==='manufacturing'?'/sd-wan-sase-for-manufacturing/':`/sase/best/sd-wan-sase-providers-for-${s}/`,n)).join(' · ')}</p>`+
   `<h3 style="font-size:17px;margin:20px 0 6px">Head-to-head comparisons</h3><p style="margin:0">${COMPARISONS.map(([n,s])=>a(`/sase/compare/${s}/`,n)).join(' · ')} · ${a('/sase/compare/','All comparisons')}</p>`+
   `<h3 style="font-size:17px;margin:20px 0 6px">Desk research, updated ${esc(formatDate(RESEARCH.updated_date))}</h3><p style="margin:0 0 6px">${esc(researchSummarySentence())}</p><p style="margin:0">${[
    a('/sase/research/','All provider research'),

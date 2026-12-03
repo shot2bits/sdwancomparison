@@ -5,12 +5,11 @@ import { FEATURES } from "@/lib/vendors";
 import { getLiveShortlistDataset } from "@/lib/live-shortlist";
 import { GOVERNED_SHORTLIST_CONTRACT_VERSION } from "@/lib/governed-provider-catalogue";
 import { SHORTLIST_VIEW_CONTRACT_VERSION, SHORTLIST_VIEW_KEYS, SHORTLIST_VIEWS } from "@/lib/shortlist-market-views";
-import { SITE_URL } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Netify SD-WAN and SASE Provider Research Methodology",
   description: "How Netify researches, grades, ranks and updates its comparison of 30 SD-WAN and SASE vendors and managed providers.",
-  alternates: { canonical: `${SITE_URL}/shortlist/research-methodology/` },
+  alternates: { canonical: "https://netify.co.uk/methodology/" },
 };
 
 export const dynamic = "force-dynamic";

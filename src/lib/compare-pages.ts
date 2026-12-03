@@ -27,7 +27,7 @@ export const COMPARE_PAIRS: ComparePair[] = [
   // Network heritage
   pair("cisco", "juniper-networks"),
   pair("cisco", "hpe-aruba"),
-  pair("hpe-aruba", "arista-velocloud"),
+  // hpe-aruba-vs-arista-velocloud 301s to arista-velocloud-vs-cisco on netify.co.uk.
   pair("arista-velocloud", "cisco"),
   // Managed providers
   pair("bt-business", "vodafone-business"),

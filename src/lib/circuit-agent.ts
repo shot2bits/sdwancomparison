@@ -40,7 +40,7 @@ export async function readCircuitAccess(id: string, token: string) {
         ),
       ),
     ),
-    workspace_url: `https://netify.co.uk/sase/circuit-pricing/?request=${id}`,
+    workspace_url: "https://netify.co.uk/sase/pricing/",
     instructions:
       "Read-only access. Quotes are supplier offers, not orders. Publication, requirement edits and commercial acceptance require buyer review in the web workspace.",
   };
@@ -78,7 +78,7 @@ export async function callCircuitTool(name: string, args: Record<string, unknown
         ? []
         : parsed.error.issues.map((i) => ({ path: i.path.join("."), message: i.message })),
       request: parsed.success ? parsed.data : args.request,
-      workspace_url: "https://netify.co.uk/sase/circuit-pricing/",
+      workspace_url: "https://netify.co.uk/sase/pricing/",
       next_step:
         "Buyer reviews requirements in Circuit pricing, verifies a work email, then publishes to request real market quotes.",
     };

@@ -13,7 +13,7 @@ export default function ProviderFirstEntrance({ providers, unavailable = [] }: {
     {unavailable.length > 0 && <p role="alert">Research could not be loaded for: {unavailable.join(', ')}. This catalogue is incomplete. Rebuild before making a decision.</p>}
     <ProviderCatalogue providers={providers} />
     <nav className="pf-sectors" aria-label="Existing sector comparisons"><h2>Sector comparisons</h2>{Object.entries(SECTOR_PROFILES).map(([id, profile]) => <a key={id} href={'https://netify.co.uk' + profile.source_url}>{id.replaceAll('_', ' ').replace(/^./, c => c.toUpperCase())} ↗</a>)}</nav>
-    <p className="pf-method"><a href="https://netify.co.uk/sase/shortlist/research-methodology/">Read the research methodology ↗</a></p>
+    <p className="pf-method"><a href="/methodology/">Read the research methodology ↗</a></p>
     <noscript><p>The complete public research above works without JavaScript. The local interactive map and RFP require JavaScript.</p></noscript>
   </div>;
 }

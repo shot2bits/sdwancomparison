@@ -761,7 +761,7 @@ export async function assessSecurityRequirement(
   } else if (pathRecommendation === "escalate_sase") {
     nextSteps.push({
       action: "This is a network-plus-security transformation: build the SASE RFP with the security sections included.",
-      page: "https://netify.co.uk/sase/rfp-builder/",
+      page: "https://netify.co.uk/sase-sd-wan-rfp-builder/",
     });
   } else {
     if (requiredProduct.length > 0 || capabilities.some((c) => c.route === "bt_product")) {
@@ -773,7 +773,7 @@ export async function assessSecurityRequirement(
     if (requiredService.length > 0 || pathRecommendation === "service_path" || pathRecommendation === "hybrid") {
       nextSteps.push({
         action: "Service path: build the security requirement into an RFP and publish it to matched vendors.",
-        page: "https://netify.co.uk/sase/rfp-builder/new/",
+        page: "https://netify.co.uk/sase-sd-wan-rfp-builder/",
       });
     }
   }

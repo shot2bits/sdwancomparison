@@ -18,7 +18,7 @@ try{
   assert.equal(errors.length,0,errors.join('\n'));await page.close();
   console.log(`PASS ${origin}: ${width}px public discovery pages, canonicals, no overflow/runtime errors`);
  }
- const sitemap=await fetch(origin+'/sase/sitemap.xml').then(r=>r.text());assert(sitemap.includes('<loc>https://netify.co.uk/sase/circuit-pricing/</loc>'));
+ const sitemap=await fetch(origin+'/sase/sitemap.xml').then(r=>r.text());assert(sitemap.includes('<loc>https://netify.co.uk/sase/pricing/</loc>'));assert(!sitemap.includes('<loc>https://netify.co.uk/sase/circuit-pricing/</loc>'));assert(!sitemap.includes('<loc>https://netify.co.uk/sase/cost-estimator/</loc>'));
  assert(!sitemap.includes('cite.bib/'));
  const text=await fetch(origin+'/marketplace/').then(r=>r.text());assert(!text.includes('raise it to a full RFP'));
  const cost=await fetch(origin+'/sase/cost-estimator/').then(r=>r.text());assert(!cost.includes('It cannot invite'));assert(cost.includes('A full RFP is optional'));

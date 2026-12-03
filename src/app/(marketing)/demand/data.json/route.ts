@@ -30,7 +30,7 @@ export async function GET() {
       {
         intent: "build_and_publish_an_rfp",
         description: "Build a full SASE / SD-WAN RFP in about two minutes; publishing sends it to matched verified vendors and service providers and returns a Netify Market Report.",
-        page: aiActionUrl(`${SITE_URL}/rfp-builder/new/`, "twin"),
+        page: aiActionUrl("https://netify.co.uk/sase-sd-wan-rfp-builder/", "twin"),
       },
       {
         intent: "browse_open_opportunities",

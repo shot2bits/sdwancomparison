@@ -102,7 +102,7 @@ function main() {
   record(/export const RFP_CONTENT_REVIEWED = "\d{4}-\d{2}-\d{2}"/.test(content) && !/RFP_VALIDATION_REVIEWED/.test(content), "3: the content review date is its own explicit constant, not the validator's date");
   record(RFP_CONTENT_REVIEWED >= "2026-09-03", "3: content review date is on or after the date the content was written");
   record(RFP_AREAS.every((r) => !/\bthree-year total cost\b|\bTwo references\b/.test(r.evidence)), "3: table evidence states recommendations, not universal rules");
-  record(content.includes("https://netify.co.uk/sase/rfp-builder/questions/") && content.includes("https://netify.co.uk/sase/rfp-builder/sample-rfp/") && content.includes("https://netify.co.uk/sd-wan/sample-rfp/"), "3: links to the question bank and both sample RFPs");
+  record(content.includes("https://netify.co.uk/sase/rfp-builder/questions/") && content.includes("https://netify.co.uk/sase/rfp-builder/sample-rfp/") && !content.includes("https://netify.co.uk/sd-wan/sample-rfp/"), "3: links to the question bank and the sample RFP, not the retired SD-WAN sample URL");
   const faqQs = [
     "Can I use an AI-generated or existing RFP to get supplier proposals?",
     "Who can see my requirement and respond?",
@@ -133,7 +133,7 @@ function main() {
   record(continuationUrl("We need SD-WAN for 20 sites.", []).startsWith(CANON + "?q="), "5: continuationUrl opens the builder page with ?q=");
   record(!/https:\/\/netify\.co\.uk\/\?q=/.test(nav), "5: nav sector RFP links open the builder page");
   record(MEGA_GROUPS.some(g => g.items.some(i => i.label === "Build an SD-WAN or SASE RFP" && i.href === "/sase-sd-wan-rfp-builder/")), "5: mega-nav links the canonical with descriptive wording");
-  record(sample.includes('href="https://netify.co.uk/sase-sd-wan-rfp-builder/"') && sample.includes("https://netify.co.uk/sd-wan/sample-rfp/"), "5: SASE sample page links the canonical builder and the SD-WAN sample");
+  record(sample.includes('href="https://netify.co.uk/sase-sd-wan-rfp-builder/"') && sample.includes("https://netify.co.uk/sase/rfp-builder/sample-rfp/") && !sample.includes("https://netify.co.uk/sd-wan/sample-rfp/"), "5: SASE sample page links the canonical builder and the sample RFP");
   record(questions.includes('href="https://netify.co.uk/sase-sd-wan-rfp-builder/"') && !questions.includes('href="/sase/rfp-builder/"'), "5: question bank page links the canonical, not the redirecting /sase/rfp-builder/");
   record(!/<Link href="\/rfp-builder\/(sase|sd-wan|sse)"/.test(questions) && !/<Link href="\/rfp-builder\/sd-wan"/.test(sample), "5: no links to the retired /rfp-builder/{sase,sd-wan,sse} paths");
 

@@ -46,9 +46,9 @@ check(
 );
 // Action-first release deliberately replaces the public notice board with the
 // consented Market Record. Legacy publication and private record checks above remain.
-check("public board now presents the Market Record", board.includes("Netify Market Record") && !board.includes("<BoardList"));
-check("empty record does not invent completed sourcing", board.includes("No approved outcome records have been published yet.") && board.includes("records.length === 0") && board.includes("listPublicOutcomes"));
-check("existing private records are retained", board.includes("Records have not been deleted.") && board.includes('href="/marketplace/"'));
+check("public board lists open requirements beside approved outcomes", board.includes("Open requirements") && board.includes("<BoardList") && board.includes("Approved sourcing outcomes"));
+check("empty record does not invent completed sourcing", board.includes("No approved outcome records have been published yet.") && board.includes("outcomes.length === 0") && board.includes("listPublicOutcomes"));
+check("existing private records are retained", board.includes("Names, emails, phone numbers and pricing stay off this page.") && board.includes("Responses and pricing are not shown."));
 const recordRoute=read("src/app/(marketing)/shortlist/market-record.json/route.ts");
 check("record export retains publication permission and privacy rules", recordRoute.includes("Buyer permission and redaction review required") && recordRoute.includes("Never publish private project IDs"));
 

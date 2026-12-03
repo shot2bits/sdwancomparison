@@ -244,7 +244,7 @@ export default async function MarketplaceReferencePage({
       <section id="evidence" aria-labelledby="evidence-heading">
         <h2 id="evidence-heading">Evidence coverage</h2>
         <p>Each provider is graded against the published SD-WAN and SASE capability record. A gap means the grade is not confirmed. It does not mean the provider cannot deliver. Source qualifications and review dates stay on the provider profile.</p>
-        <p><a href="/sase/shortlist/research-methodology/">Research methodology</a></p>
+        <p><a href="/methodology/">Research methodology</a></p>
       </section>
 
       <footer className="mp-foot">

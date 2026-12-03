@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE_URL, getOrganizationSchema, getBreadcrumbSchema } from "@/lib/structured-data";
+import { getOrganizationSchema, getBreadcrumbSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "The Netify vendor vetting standard",
   description:
     "What vetted means on Netify: verified work email at the company's own domain, recognised vendor domains or named admin approval, evaluated capability records with evidence, scoped access per opportunity, and contact details that move last.",
-  alternates: { canonical: `${SITE_URL}/supplier-vetting-standard/` },
+  alternates: { canonical: "https://netify.co.uk/methodology/" },
   openGraph: {
     title: "The Netify vendor vetting standard",
     description: "The checks every responding vendor and service provider passes, and what the standard does not claim.",
-    url: `${SITE_URL}/supplier-vetting-standard`,
+    url: "https://netify.co.uk/methodology/",
     type: "website",
     locale: "en_GB",
   },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
  * Harry's copy pass; the checks themselves are the approved standard.
  */
 export default function SupplierVettingStandardPage() {
-  const schemas = [getOrganizationSchema(), getBreadcrumbSchema("Vendor vetting standard", "/supplier-vetting-standard")];
+  const schemas = [getOrganizationSchema(), getBreadcrumbSchema("Vendor vetting standard", "https://netify.co.uk/methodology/")];
   return (
     <div className="max-w-3xl mx-auto px-6 py-16">
       {schemas.map((s, i) => (

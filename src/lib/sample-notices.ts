@@ -28,6 +28,12 @@ const BASE = {
 const DAY = 86_400_000;
 const now = () => Date.now();
 
+/** Public path for a sample notice. The financial-services example 301s to the opportunities index. */
+export function sampleNoticePath(slug: string): string {
+  if (slug === "sample-financial-services-sase-remote-workforce") return "/opportunities/";
+  return `/opportunities/${slug}/`;
+}
+
 export const SAMPLE_NOTICES: SampleNotice[] = [
   {
     ...BASE,

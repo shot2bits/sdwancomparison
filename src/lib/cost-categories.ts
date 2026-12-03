@@ -121,7 +121,7 @@ const MARKETPLACE_ONLY_MEMBERS: Record<string, { category: CostCategoryId; entry
     category: "telco-carrier-managed",
     entry: {
       name: "Virgin Media O2",
-      marketplaceUrl: "https://netify.co.uk/marketplace/virgin-media/",
+      marketplaceUrl: "https://netify.co.uk/marketplace/virgin-media-o2/",
       datasetRecord: false,
     },
   },

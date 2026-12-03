@@ -154,6 +154,7 @@ export const BEST_PAGES: BestPage[] = [
   // UK and Ireland coverage.
   {
     slug: "sd-wan-sase-providers-for-uk-public-sector",
+    canonicalOverride: "https://netify.co.uk/sase/best/sd-wan-sase-providers-for-government/",
     input: { sector: "government_public_sector", required_regions: ["uk_ireland"], shortlist_size: 10 },
     title: "Best SD-WAN and SASE providers for the UK public sector",
     metaTitle: `Best SD-WAN and SASE: UK Public Sector (${YEAR})`,
@@ -205,6 +206,10 @@ const REVIEWED_SECTOR_INTROS: Record<string, string> = {
   "sd-wan-sase-providers-for-retail": "Use this public provider evidence to investigate retail and e-commerce requirements. The current matching catalogue does not confirm retail/e-commerce suitability. Ask for evidence covering your store operations and online services before treating any provider as a match. Typical drivers in this sector include rapid store rollout, PCI DSS segmentation, cellular backup and centralised management across estates (that can run into hundreds or thousands of sites).",
   "sd-wan-sase-providers-for-manufacturing": "Explore published provider evidence for manufacturing networks. Assess OT segmentation, plant connectivity, coverage and service ownership against your own requirements; inclusion does not confirm a provider’s suitability. Typical drivers in this sector include OT and IoT network segmentation, plant and factory floor connectivity, global site coverage across production and distribution facilities, and MPLS migration to SD-WAN."
 };
+export function bestPageHref(page: { slug: string; canonicalOverride?: string }): string {
+  return page.canonicalOverride ?? `/best/${page.slug}/`;
+}
+
 export function getBestPage(slug: string): BestPage | undefined {
   const base = BEST_PAGES.find((p) => p.slug === slug);
   const intro = REVIEWED_SECTOR_INTROS[slug];

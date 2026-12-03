@@ -47,7 +47,7 @@ export default async function ShortlistPage({
   if(view === "all") return <div>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(shortlistSchema(vendors,"Compare SD-WAN and SASE providers by sector")).replace(/</g,"\\u003c")}}/>
     <SectorComparison initialSector={typeof query.sector === "string" ? query.sector : typeof query.s === "string" ? query.s : undefined} providerCount={vendors.length}/>
-    <section className="sector-tool sc-section"><h2>Research method and supplier engagement</h2><p className="sc-small">Comparisons use the published provider evidence, preserving source qualifications and review dates. Mandatory requirements, conditional support and unanswered questions remain separate. Provider availability, pricing and your specific design must be confirmed.</p><p><a href="/sase/shortlist/research-methodology/">Read the research methodology</a> · <a href="/marketplace/data.json">Published research dataset</a></p>
+    <section className="sector-tool sc-section"><h2>Research method and supplier engagement</h2><p className="sc-small">Comparisons use the published provider evidence, preserving source qualifications and review dates. Mandatory requirements, conditional support and unanswered questions remain separate. Provider availability, pricing and your specific design must be confirmed.</p><p><a href="/methodology/">Read the research methodology</a> · <a href="/marketplace/data.json">Published research dataset</a></p>
     <details id="supplier-discussions"><summary>Discuss your project with Netify or request supplier proposals</summary><SourcingEntrance showProductFocus buyerProfiles features={FEATURES.map(({id,name})=>({id,name}))} vendors={vendors.map(v=>publicEvidenceOutput({...v,...bestFor(v),editorial:approvedEditorialReview(v)}))} initialSector={typeof query.sector === "string" ? query.sector : undefined}/></details></section>
   </div>;
   return (
@@ -102,7 +102,7 @@ export default async function ShortlistPage({
         <h2 id="research-title">About this research</h2>
         <details><summary>Research coverage and method</summary>
           <ShortlistEntityBlock entity={entity}/>
-          <p><a href="/sase/shortlist/research-methodology/">How the research works</a></p>
+          <p><a href="/methodology/">How the research works</a></p>
           <p><a href="https://creativecommons.org/licenses/by/4.0/">Research licence CC BY 4.0 with attribution to Netify</a></p>
         </details>
         <p className="sourcing-small"><strong>How Netify is paid:</strong> {COMMISSION_DESCRIPTION}</p>

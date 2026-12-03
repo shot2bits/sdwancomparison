@@ -13,7 +13,7 @@ const CircuitPricing = dynamic(() => import('./CircuitPricing'), { loading: () =
 type View = 'circuits' | 'project' | 'compare' | 'responses' | 'tools' | 'memories' | 'skills';
 const resources = [
   ['Provider directory', '/marketplace/', 'Explore vendor and managed service provider profiles.'],
-  ['Cost & TCO', '/sase/cost-estimator/', 'Cost assumptions are being checked before estimates are offered here.'],
+  ['Cost & TCO', '/sase/pricing/', 'Pricing routes for an indicative budget, a supplier project price and sourced circuit quotes.'],
   ['Security assessment', '/sase/security-sourcing/', 'A dedicated security assessment is being prepared. You can include security needs in your project brief now.'],
   ['Market insights', '/sase/demand/', 'Read market research and demand signals.'],
   ['Question bank', '/sase/rfp-builder/questions/', 'Explore the governed supplier question bank.'],
@@ -23,7 +23,7 @@ const resources = [
   ['Help & methodology', '/sase/how-it-works/', 'Understand the buying process and publication.'],
 ] as const;
 
-const comingSoon = (href: string) => ['/sase/cost-estimator/', '/sase/security-sourcing/'].includes(href);
+const comingSoon = (href: string) => href === '/sase/security-sourcing/';
 function ResourceCard({name, href, description}: {name: string; href: string; description?: string}) {
   if (comingSoon(href)) return <div className="nf-buying-coming-soon" aria-label={`${name}: Coming soon`}><strong>{name}</strong><span className="nf-buying-status">Coming soon</span><p>{description}</p></div>;
   return <a href={href}><strong>{name}</strong><span>{description}</span></a>;
