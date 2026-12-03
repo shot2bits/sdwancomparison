@@ -10,7 +10,7 @@ import Continuation from "@/components/Continuation";
 import { deriveContinuationSector } from "@/lib/continuation/derive";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BEST_PAGES, getBestPage } from "@/lib/best-pages";
+import { BEST_PAGES, bestPageHref, getBestPage } from "@/lib/best-pages";
 import bestEditorial from "@data/best-editorial.json";
 
 type EditorialPage = { intro?: string; faqs?: { q: string; a: string }[] };
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: page.metaTitle,
       description: page.metaDescription,
-      url: `${SITE_URL}/best/${page.slug}`,
+      url: page.canonicalOverride ?? `${SITE_URL}/best/${page.slug}/`,
       type: "article",
       locale: "en_GB",
     },
@@ -94,11 +94,12 @@ export default async function BestPage({ params }: Props) {
 
   const result = publicProviderEvidence((await getLiveShortlistDataset()).vendors, page.input);
   const entity = shortlistEntity(result.shortlist,page.h1);
-  const builderUrl = `/marketplace?${encodeScenario(result.input)}`;
+  const publicUrl = page.canonicalOverride ?? `${SITE_URL}/best/${page.slug}/`;
+  const builderUrl = `/marketplace/?${encodeScenario(result.input)}`;
   const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    "@id": `${SITE_URL}/best/${page.slug}#ranking`,
+    "@id": `${publicUrl}#ranking`,
     name: page.title,
     description: page.metaDescription,
     itemListOrder: "https://schema.org/ItemListOrderDescending",
@@ -127,21 +128,21 @@ export default async function BestPage({ params }: Props) {
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
-    "@id": `${SITE_URL}/best/${page.slug}#article`,
+    "@id": `${publicUrl}#article`,
     headline: page.title,
     description: page.metaDescription,
     author: { "@type": "Organization", name: "Netify research team", url: "https://netify.co.uk/about-netify/" },
     ...(entity.reviewer.name ? {reviewedBy:{"@type":"Person",name:entity.reviewer.name}} : {}),
     publisher: { "@id": `${SITE_URL}/#organization` },
     dateModified: reviewedIso,
-    mainEntityOfPage: `${SITE_URL}/best/${page.slug}`,
+    mainEntityOfPage: publicUrl,
   };
 
   const schemas = [
     ...(entity.reviewer.name ? [{"@context":"https://schema.org","@type":"Person",name:entity.reviewer.name,jobTitle:entity.reviewer.role}] : []),
     getOrganizationSchema(),
-    getBreadcrumbSchema(page.title, `/best/${page.slug}`),
-    getSpeakableSchema(`/best/${page.slug}`),
+    getBreadcrumbSchema(page.title, publicUrl),
+    getSpeakableSchema(publicUrl),
     articleSchema,
     itemListSchema,
     getShortlistFaqSchema(page.faqs),
@@ -213,7 +214,7 @@ export default async function BestPage({ params }: Props) {
             pageTitle: page.title,
             pins: [],
           })}
-          pageUrl={`${SITE_URL}/best/${page.slug}`}
+          pageUrl={publicUrl}
         />
       </div>
 
@@ -304,7 +305,7 @@ export default async function BestPage({ params }: Props) {
         <p className="eyebrow mb-2">Cite this research</p>
         <p className="text-sm text-[var(--ink-700)]">
           {`Netify, "${page.title} (2026)", Netify SASE and SD-WAN comparison, updated ${reviewedDate}: `}
-          <span className="break-all">{`${SITE_URL}/best/${page.slug}`}</span>
+          <span className="break-all">{publicUrl}</span>
         </p>
         <p className="text-xs text-[var(--ink-500)] mt-2">
           Machine-readable version: {`${SITE_URL}/best/${page.slug}/data.json`} ·
@@ -331,7 +332,7 @@ export default async function BestPage({ params }: Props) {
           {BEST_PAGES.filter((p) => p.slug !== page.slug).slice(0, 12).map((p) => (
             <Link
               key={p.slug}
-              href={`/best/${p.slug}/`}
+              href={bestPageHref(p)}
               className="px-3.5 py-1.5 text-sm rounded-full border border-[var(--ink-300,#ccc)] no-underline hover:border-[var(--ink-900)]"
             >
               {p.title.replace("Best SD-WAN and SASE providers for ", "")}

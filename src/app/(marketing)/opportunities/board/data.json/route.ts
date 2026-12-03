@@ -1,5 +1,5 @@
 import { listPublicOpportunities, listArchivedPublicOpportunities, kvConfigured } from "@/lib/rfp-store";
-import { SAMPLE_NOTICES } from "@/lib/sample-notices";
+import { SAMPLE_NOTICES, sampleNoticePath } from "@/lib/sample-notices";
 import { getDemandIndex } from "@/lib/demand-index";
 import { SITE_URL } from "@/lib/structured-data";
 
@@ -50,7 +50,7 @@ export async function GET() {
       is_sample: true,
       note: "Sample project notice: a worked example, not a live opportunity.",
       title: s.title,
-      notice_url: `${SITE_URL}/opportunities/${s.slug}/`,
+      notice_url: `${SITE_URL}${sampleNoticePath(s.slug)}`,
       data_url: `${SITE_URL}/opportunities/${s.slug}/data.json`,
     })),
     // Demand context for agents reading the board: identical numbers to the

@@ -85,7 +85,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: "Compare providers",
     items: [
       { label: "SASE providers", href: "/sase/vendors/" },
-      { label: "SD-WAN providers", href: "/sd-wan/" },
+      { label: "SD-WAN providers", href: "/marketplace/sd-wan-vendors/" },
       { label: "Managed service providers", href: "/marketplace/" },
       { label: "Shortlist builder", href: "/marketplace/" },
       { label: "Demand Index", href: "/sase/demand/" },
@@ -96,8 +96,8 @@ export const NAV_GROUPS: NavGroup[] = [
     label: "Tools",
     items: [
       { label: "Pricing options", href: "/sase/pricing/" },
-      { label: "Cost & TCO estimator", href: "/sase/cost-estimator/" },
-      { label: "Request circuit pricing", href: "/sase/circuit-pricing/" },
+      { label: "Cost & TCO estimator", href: "/sase/pricing/" },
+      { label: "Request circuit pricing", href: "/sase/pricing/" },
       { label: "Question bank", href: "/sase/rfp-builder/questions/" },
       { label: "Sample RFP", href: "/sase/rfp-builder/sample-rfp/" },
       { label: "AI assistant connector", href: "/sase/connector/" },

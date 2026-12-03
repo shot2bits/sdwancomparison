@@ -35,7 +35,7 @@ function cronAuthorised(req: Request): boolean {
 }
 
 function emailBodies(unsubUrl: string) {
-  const startUrl = `${SITE_URL}/rfp-builder/new/`;
+  const startUrl = "https://netify.co.uk/sase-sd-wan-rfp-builder/";
   const shortlistUrl = `https://netify.co.uk/marketplace/`;
   const benefits = [
     "Answer five quick questions and Netify assembles a complete RFP from its question bank. No document writing.",

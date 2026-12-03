@@ -6479,7 +6479,7 @@ export default function ProjectDesk({
                               </div>
 
                               <div className="mt-4 max-w-[36em] text-[16px] leading-[1.6]">
-                                Publishing lists your project anonymously on the Netify opportunity board and notifies matched vendors. Only <a href="/sase/supplier-vetting-standard/" className="underline" target="_blank" rel="noreferrer">vetted</a> vendors and service providers can view the opportunity in full or respond. Everyone else, including search engines, sees only the anonymous notice and can register to become vetted first.
+                                Publishing lists your project anonymously on the Netify opportunity board and notifies matched vendors. Only <a href="/methodology/" className="underline" target="_blank" rel="noreferrer">vetted</a> vendors and service providers can view the opportunity in full or respond. Everyone else, including search engines, sees only the anonymous notice and can register to become vetted first.
                               </div>
 
                               {/* Publish-mechanics diagram (Robert's ask, 10 Aug 2026): the

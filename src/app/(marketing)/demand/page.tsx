@@ -295,7 +295,7 @@ export default async function DemandIndexPage() {
           Every project on the marketplace is counted anonymously here. Post a{" "}
           <Link className="underline" href="/opportunities/new/">project notice</Link> for early pricing and
           vendor interest, build a full{" "}
-          <Link className="underline" href="/rfp-builder/new/">SASE / SD-WAN RFP</Link> in about two minutes, or
+          <a className="underline" href="/sase-sd-wan-rfp-builder/">SASE / SD-WAN RFP</a> in about two minutes, or
           browse the <Link className="underline" href="/opportunities/board/">open opportunity board</Link>.
         </p>
       </section>

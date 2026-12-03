@@ -31,21 +31,21 @@ export default function NotFound() {
           vendor responses and pricing kept private to you.
         </p>
         <div className="flex flex-wrap items-center gap-3">
-          <Link
-            href="/rfp-builder/new"
+          <a
+            href="/sase-sd-wan-rfp-builder/"
             className="inline-flex items-center rounded-full bg-amber-500 px-5 py-2.5 text-sm font-medium text-zinc-950 no-underline transition-colors hover:bg-amber-400"
           >
             Start an RFP
-          </Link>
+          </a>
           <Link href="/marketplace/" className="text-sm underline text-[var(--ink-700)]">
             Compare the market
           </Link>
-          <Link href="/opportunities/board" className="text-sm underline text-[var(--ink-700)]">
+          <Link href="/opportunities/board/" className="text-sm underline text-[var(--ink-700)]">
             Open opportunities
           </Link>
-          <Link href="/" className="text-sm underline text-[var(--ink-700)]">
+          <a href="/marketplace/" className="text-sm underline text-[var(--ink-700)]">
             Home
-          </Link>
+          </a>
         </div>
       </div>
     </>

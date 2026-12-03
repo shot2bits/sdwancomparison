@@ -68,7 +68,7 @@ export default function RfpBuilderPage() {
             <h2 className="text-base font-semibold mb-1">Publish an RFI</h2>
             <p className="text-sm text-[var(--ink-700)]">Publish a short RFI in minutes. Best for early pricing, discovery calls or vendor interest.</p>
           </a>
-          <a href="/sase/rfp-builder/new/" className="relative block rounded-sm border border-amber-500 bg-amber-50 p-5 no-underline text-inherit transition-colors hover:bg-amber-100">
+          <a href="/sase-sd-wan-rfp-builder/" className="relative block rounded-sm border border-amber-500 bg-amber-50 p-5 no-underline text-inherit transition-colors hover:bg-amber-100">
             <span className="absolute -top-2.5 left-4 rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-950">Fastest route</span>
             <h2 className="text-base font-semibold mb-1">Start your project</h2>
             <p className="text-sm text-[var(--ink-700)]">Describe it in two minutes. Netify builds the full RFP from its question bank and shows which verified vendors and service providers match before you publish.</p>

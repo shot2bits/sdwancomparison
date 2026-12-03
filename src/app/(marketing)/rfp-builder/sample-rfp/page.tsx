@@ -90,7 +90,7 @@ export default function SampleRfpPage() {
       </p>
       <div className="mb-6 flex max-w-3xl flex-wrap items-center gap-3">
         <a href="/sase/rfp-builder/sample-rfp/template.doc" className="inline-flex items-center rounded-full bg-amber-500 px-4 py-2 text-sm font-medium text-zinc-950 no-underline hover:bg-amber-400 transition-colors">Download this template (Word, free)</a>
-        <span className="text-xs text-[var(--ink-600,#555)]">No sign-up. The tailored version, your sector, estate and compliance, sent to matched vendors, is the <a href="/sase/rfp-builder/new/" className="underline">RFP Builder</a>.</span>
+        <span className="text-xs text-[var(--ink-600,#555)]">No sign-up. The tailored version, your sector, estate and compliance, sent to matched vendors, is the <a href="/sase-sd-wan-rfp-builder/" className="underline">RFP Builder</a>.</span>
       </div>
 
       <div className="grid gap-10 lg:grid-cols-3">
@@ -195,7 +195,7 @@ export default function SampleRfpPage() {
               <p className="eyebrow mb-2">Related</p>
               <ul className="space-y-1.5">
                 <li><Link href="/rfp-builder/questions" className="underline">The full question bank</Link></li>
-                <li><a href="https://netify.co.uk/sd-wan/sample-rfp/" className="underline">SD-WAN sample RFP (routing, underlay, application performance, failover and managed operations)</a></li>
+                <li><a href="https://netify.co.uk/sase/rfp-builder/sample-rfp/" className="underline">SD-WAN sample RFP (routing, underlay, application performance, failover and managed operations)</a></li>
                 <li><a href="https://netify.co.uk/sase-sd-wan-rfp-builder/" className="underline">Build an SD-WAN or SASE RFP</a></li>
                 <li><Link href="/opportunities/sample-uk-retailer-sd-wan-managed-underlay" className="underline">The matching sample RFI</Link></li>
                 <li><a href="https://netify.co.uk/methodology/" className="underline">Netify research methodology</a></li>

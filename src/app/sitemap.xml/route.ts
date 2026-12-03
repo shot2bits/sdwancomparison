@@ -1,7 +1,7 @@
 import { getAllVendorSlugs, getShortlistDataset } from "@/lib/vendors";
 import { BEST_PAGES } from "@/lib/best-pages";
 import { COMPARE_PAIRS } from "@/lib/compare-pages";
-import { SAMPLE_NOTICES } from "@/lib/sample-notices";
+import { SAMPLE_NOTICES, sampleNoticePath } from "@/lib/sample-notices";
 import { listPublicOpportunities, listArchivedPublicOpportunities, kvConfigured } from "@/lib/rfp-store";
 import { SITE_URL } from "@/lib/structured-data";
 import { MARKETPLACE_EXAMPLES } from "@/lib/marketplace-examples";
@@ -66,37 +66,30 @@ export async function GET() {
     { loc: "https://netify.co.uk/marketplace/cite.bib", priority: "0.4" },
     { loc: `${SITE_URL}/how-it-works`, priority: "0.9" },
     { loc: `${SITE_URL}/for-suppliers`, priority: "0.8" },
-    { loc: `${SITE_URL}/shortlist/research-methodology/`, priority: "0.7" },
+    { loc: "https://netify.co.uk/methodology/", priority: "0.7" },
     // /workspace/ and the wizard's entry surfaces 301 now (One Door,
     // 23 Jul 2026): a sitemap must never list redirecting URLs, so only
     // the serving research surfaces below remain.
     { loc: `${SITE_URL}/rfp-builder/questions`, priority: "0.9" },
     { loc: `${SITE_URL}/rfp-builder/sample-rfp`, priority: "0.9" },
-    { loc: `${SITE_URL}/examples/sase-rfp/`, priority: "0.9" },
     { loc: `${SITE_URL}/pricing/`, priority: "0.9" },
-    { loc: `${SITE_URL}/cost-estimator`, priority: "0.8" },
-    { loc: `${SITE_URL}/circuit-pricing/`, priority: "0.9" },
     { loc: `${SITE_URL}/connector`, priority: "0.8" },
     { loc: `${SITE_URL}/demand`, priority: "0.8" },
     { loc: `${SITE_URL}/opportunities`, priority: "0.9" },
     { loc: `${SITE_URL}/opportunities/new`, priority: "0.9" },
     { loc: `${SITE_URL}/opportunities/board`, priority: "0.9" },
-    // The citable vetting standard behind the four promises (approved
-    // 29 Jul 2026): the promise copy links here, so the page is public
-    // record, not an internal note.
-    { loc: `${SITE_URL}/supplier-vetting-standard`, priority: "0.7" },
     ...SAMPLE_NOTICES.map((s) => ({
-      loc: `${SITE_URL}/opportunities/${s.slug}`,
+      loc: `${SITE_URL}${sampleNoticePath(s.slug)}`,
       priority: "0.7",
     })),
     ...liveNotices,
     ...archivedNotices,
-    ...Object.keys(MARKETPLACE_EXAMPLES).map((slug) => ({ loc: `${SITE_URL}/examples/${slug}`, priority: "0.8" })),
+    ...Object.keys(MARKETPLACE_EXAMPLES).filter((slug) => slug !== "manufacturing-rfp").map((slug) => ({ loc: `${SITE_URL}/examples/${slug}`, priority: "0.8" })),
     // The /best/ INDEX was missing while all 20 children were listed
     // (25 Jul): it is the hub Bing cites most from, so it belongs here.
     { loc: `${SITE_URL}/best`, priority: "0.9" },
     ...BEST_PAGES.map((p) => ({
-      loc: `${SITE_URL}/best/${p.slug}`,
+      loc: p.canonicalOverride ?? `${SITE_URL}/best/${p.slug}`,
       priority: "0.9",
     })),
     ...servingAlternativeSlugs().map((slug) => ({
@@ -113,11 +106,19 @@ export async function GET() {
     })),
     ...research,
   ];
+  const seen = new Set<string>();
+  const uniqueUrls = urls.filter((u) => {
+    const loc = u.loc.endsWith("/") || /\.[a-z0-9]+$/i.test(u.loc) ? u.loc : u.loc + "/";
+    if (seen.has(loc)) return false;
+    seen.add(loc);
+    u.loc = loc;
+    return true;
+  });
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls
+${uniqueUrls
   .map(
-    (u) => `  <url><loc>${u.loc.endsWith("/") || /\.[a-z]+$/i.test(u.loc) ? u.loc : u.loc + "/"}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : sourcingLastmod(u.loc)}<priority>${u.priority}</priority></url>`,
+    (u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : sourcingLastmod(u.loc)}<priority>${u.priority}</priority></url>`,
   )
   .join("\n")}
 </urlset>`;

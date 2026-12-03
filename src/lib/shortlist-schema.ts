@@ -59,7 +59,7 @@ export function shortlistSchema(
         },
         url: `https://netify.co.uk/marketplace/data.json`,
         dateModified: entity.reviewed_at,
-        isBasedOn: `${SITE_URL}/shortlist/research-methodology/`,
+        isBasedOn: "https://netify.co.uk/methodology/",
       },
       ...(entity.reviewer.name
         ? [

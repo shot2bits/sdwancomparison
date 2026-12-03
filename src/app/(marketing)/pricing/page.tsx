@@ -180,7 +180,7 @@ export default function PricingPage() {
         {forcepointMin ? <li>{providerName("forcepoint")}: {forcepointMin}</li> : null}
         {bandwidthNone ? <li>{providerName("fortinet")}: {bandwidthNone}</li> : null}
       </ul>
-      <p className="mt-4 max-w-3xl text-sm leading-6 text-slate-600">These are provider-stated terms, recorded as unverified desk research. Confirm them in a written quote. For a quick budget range, use the <Link href="/cost-estimator" className="underline">cost estimator</Link>.</p>
+      <p className="mt-4 max-w-3xl text-sm leading-6 text-slate-600">These are provider-stated terms, recorded as unverified desk research. Confirm them in a written quote. For a quick budget range, use the <Link href="/pricing/" className="underline">cost estimator</Link>.</p>
     </section>
     <section className="mt-12" id="faq">
       <h2 className="text-2xl font-semibold">SASE and SD-WAN pricing questions</h2>

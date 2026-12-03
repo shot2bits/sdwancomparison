@@ -1491,7 +1491,7 @@ export default function RfpBuilder({ initialId, privateSourcing = false }: { ini
               appear here once the RFP has content.
             </p>
             <p className="text-xs text-[var(--ink-600,#555)]">
-              Prefer the guided route? <a href="/sase/rfp-builder/new/" className="underline">Start from the two-minute brief</a>.
+              Prefer the guided route? <a href="/sase-sd-wan-rfp-builder/" className="underline">Start from the two-minute brief</a>.
             </p>
           </div>
         ) : (

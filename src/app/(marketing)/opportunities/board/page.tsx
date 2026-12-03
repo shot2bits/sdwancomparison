@@ -5,7 +5,7 @@ import { listPublicOutcomes } from "@/lib/market-outcomes";
 import { OPP_SCOPE_LABELS, type OppScope } from "@/lib/opportunity-types";
 import BoardList from "@/components/BoardList";
 import MarketOutcomeView from "@/components/MarketOutcomeView";
-import { SAMPLE_NOTICES } from "@/lib/sample-notices";
+import { SAMPLE_NOTICES, sampleNoticePath } from "@/lib/sample-notices";
 import { SITE_URL, getOrganizationSchema, getBreadcrumbSchema, getSpeakableSchema } from "@/lib/structured-data";
 
 export const runtime = "nodejs";
@@ -48,9 +48,9 @@ export default async function OpportunityBoardPage() {
           Each notice is listed privately with Netify&apos;s curated vendors and providers. The public record does not include the company name unless the buyer has opted in. Names, emails, phone numbers and pricing stay off this page.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/opportunities/new" className="inline-flex items-center rounded-full bg-amber-500 px-5 py-2 text-sm font-medium text-zinc-950 no-underline transition-colors hover:bg-amber-400">Publish a requirement</Link>
-          <Link href="/rfp-bundle" className="inline-flex items-center rounded-full border border-[var(--ink-300,#ccc)] px-5 py-2 text-sm no-underline text-[var(--ink-800)] hover:bg-[var(--ink-100,#f5f5f5)]">Get an RFP and recommended providers</Link>
-          <Link href="/for-suppliers" className="inline-flex items-center rounded-full border border-[var(--ink-300,#ccc)] px-5 py-2 text-sm no-underline text-[var(--ink-800)] hover:bg-[var(--ink-100,#f5f5f5)]">For vendors and providers</Link>
+          <Link href="/opportunities/new/" className="inline-flex items-center rounded-full bg-amber-500 px-5 py-2 text-sm font-medium text-zinc-950 no-underline transition-colors hover:bg-amber-400">Publish a requirement</Link>
+          <Link href="/rfp-bundle/" className="inline-flex items-center rounded-full border border-[var(--ink-300,#ccc)] px-5 py-2 text-sm no-underline text-[var(--ink-800)] hover:bg-[var(--ink-100,#f5f5f5)]">Get an RFP and recommended providers</Link>
+          <Link href="/for-suppliers/" className="inline-flex items-center rounded-full border border-[var(--ink-300,#ccc)] px-5 py-2 text-sm no-underline text-[var(--ink-800)] hover:bg-[var(--ink-100,#f5f5f5)]">For vendors and providers</Link>
         </div>
       </div>
 
@@ -65,7 +65,7 @@ export default async function OpportunityBoardPage() {
           <p className="text-sm text-[var(--ink-600)] mb-4">Closed and awarded notices stay on the public record, with their status and close date. Responses and pricing are not shown.</p>
           <div className="grid gap-4 sm:grid-cols-2">
             {allArchived.map((o) => (
-              <Link key={o.id} href={`/opportunities/${o.id}`} className="block rounded-sm border border-[var(--ink-200,#e5e5e5)] p-5 no-underline text-inherit opacity-80 transition-opacity hover:opacity-100">
+              <Link key={o.id} href={`/opportunities/${o.id}/`} className="block rounded-sm border border-[var(--ink-200,#e5e5e5)] p-5 no-underline text-inherit opacity-80 transition-opacity hover:opacity-100">
                 <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
                   <span className={`rounded-full px-2 py-0.5 font-medium uppercase tracking-wide ${o.status === "awarded" ? "bg-emerald-50 text-emerald-700" : "bg-[var(--ink-100,#f0f0f0)] text-[var(--ink-500)]"}`}>
                     {o.status === "awarded" ? "Awarded" : "Closed"}
@@ -91,7 +91,7 @@ export default async function OpportunityBoardPage() {
         <p className="text-sm text-[var(--ink-600)] mb-4">Three full-depth example procurements showing what a published notice looks like. Illustrative only, never open for response, never counted as live demand.</p>
         <div className="grid gap-4">
           {SAMPLE_NOTICES.map((s) => (
-            <Link key={s.slug} href={`/opportunities/${s.slug}`} className="block rounded-lg border border-[var(--ink-200,#e5e5e5)] bg-white p-5 no-underline text-inherit transition-colors hover:border-[var(--ink-400,#999)]">
+            <Link key={s.slug} href={sampleNoticePath(s.slug)} className="block rounded-lg border border-[var(--ink-200,#e5e5e5)] bg-white p-5 no-underline text-inherit transition-colors hover:border-[var(--ink-400,#999)]">
               <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-2">
                 <span className="inline-block rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide text-amber-800">Worked example · not open for response</span>
                 <span className="text-xs text-[var(--ink-500)]">{s.sites} sites · {s.users_band} users</span>

@@ -14,7 +14,7 @@
     },
     {
       "label": "SD-WAN programmes",
-      "href": "/resell/sd-wan-reseller/",
+      "href": "/resell/sase/",
       "desc": "Compare SD-WAN reseller programmes and partner routes."
     },
     {
@@ -24,7 +24,7 @@
     },
     {
       "label": "Microsoft Teams reseller list",
-      "href": "/insights/how-to-become-a-microsoft-teams-reseller/",
+      "href": "/resell/microsoft-teams/",
       "desc": "Explore Teams reseller routes and the provider list."
     }
   ]

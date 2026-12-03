@@ -25,7 +25,7 @@
 export const CANONICAL_BUILDER_URL = "https://netify.co.uk/sase-sd-wan-rfp-builder/";
 export const QUESTION_BANK_URL = "https://netify.co.uk/sase/rfp-builder/questions/";
 export const SASE_SAMPLE_RFP_URL = "https://netify.co.uk/sase/rfp-builder/sample-rfp/";
-export const SDWAN_SAMPLE_RFP_URL = "https://netify.co.uk/sd-wan/sample-rfp/";
+export const SDWAN_SAMPLE_RFP_URL = "https://netify.co.uk/sase/rfp-builder/sample-rfp/";
 /** The editorial review date of THIS content (the definitions, table and
  *  FAQs), distinct from the validator's own reviewed date in
  *  rfp-validator.ts, which dates the scoring method and is shown by

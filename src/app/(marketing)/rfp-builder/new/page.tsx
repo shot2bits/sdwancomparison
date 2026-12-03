@@ -4,7 +4,6 @@ import DescribeWizard from "@/components/DescribeWizard";
 import ContinueDraftBanner from "@/components/ContinueDraftBanner";
 import WizardSupportingContent from "@/components/WizardSupportingContent";
 import {
-  SITE_URL,
   getBreadcrumbSchema,
   getOrganizationSchema,
   getSpeakableSchema,
@@ -18,12 +17,12 @@ export const metadata: Metadata = {
   title: "Start a SASE or SD-WAN Project: Two-Minute Brief",
   description:
     "Build a SASE and SD-WAN requirements draft. Use Netify sourcing to approve providers and request comparable written proposals.",
-  alternates: { canonical: `${SITE_URL}/rfp-builder/new/` },
+  alternates: { canonical: "https://netify.co.uk/sase-sd-wan-rfp-builder/" },
   openGraph: {
     title: "Start a SASE or SD-WAN Project: Two-Minute Brief",
     description:
       "Build a SASE and SD-WAN requirements draft. Use Netify sourcing to approve providers and request comparable written proposals.",
-    url: `${SITE_URL}/rfp-builder/new/`,
+    url: "https://netify.co.uk/sase-sd-wan-rfp-builder/",
     type: "website",
     locale: "en_GB",
   },
@@ -32,8 +31,8 @@ export const metadata: Metadata = {
 export default function NewProjectPage() {
   const schemas = [
     getOrganizationSchema(),
-    getBreadcrumbSchema("Start your project", "/rfp-builder/new"),
-    getSpeakableSchema("/rfp-builder/new"),
+    getBreadcrumbSchema("Start your project", "https://netify.co.uk/sase-sd-wan-rfp-builder/"),
+    getSpeakableSchema("https://netify.co.uk/sase-sd-wan-rfp-builder/"),
     {
       "@context": "https://schema.org",
       "@type": "HowTo",
@@ -53,12 +52,12 @@ export default function NewProjectPage() {
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "@id": `${SITE_URL}/rfp-builder/new/#app`,
+      "@id": "https://netify.co.uk/sase-sd-wan-rfp-builder/#app",
       name: "Netify SASE & SD-WAN RFP Builder",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
-      url: `${SITE_URL}/rfp-builder/new/`,
+      url: "https://netify.co.uk/sase-sd-wan-rfp-builder/",
       potentialAction: {
         "@type": "CreateAction",
         name: "Create and publish a SASE, SSE or SD-WAN RFP",
@@ -66,7 +65,7 @@ export default function NewProjectPage() {
           "Answer six questions, the first a single click; Netify assembles a complete RFP from its question bank (Methodology v2026.1) and submits it to matched, verified vendors and service providers. Drafting is open; publishing requires a business email sign-in. Publishing returns a Netify Market Report: an indicative price band, gap check and the RFP as Word and PDF.",
         target: {
           "@type": "EntryPoint",
-          urlTemplate: `${SITE_URL}/rfp-builder/new/?scope={scope}&sector={sector}&vendors={vendors}`,
+          urlTemplate: "https://netify.co.uk/sase-sd-wan-rfp-builder/?scope={scope}&sector={sector}&vendors={vendors}",
           description: "Optional prefill: scope one of sdwan|sse|sase; sector one of healthcare|retail_ecommerce|financial_services|manufacturing; vendors a comma-separated list of up to five marketplace vendor slugs to pin into the evaluation and the publish invite list.",
           actionPlatform: ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"],
         },

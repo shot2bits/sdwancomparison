@@ -25,7 +25,7 @@ export async function GET(_req: Request, ctx: Ctx) {
       page: `${SITE_URL}/alternatives/${slug}`,
       evaluate: {
         description: "Create a structured RFP that pre-loads this vendor for an evidence-graded evaluation against alternatives. Free; compare responses received from invited suppliers side by side.",
-        url: `${SITE_URL}/rfp-builder/new/?vendors=${vendor.slug}&utm_source=ai_assistant&utm_medium=twin`,
+        url: `https://netify.co.uk/sase-sd-wan-rfp-builder/?vendors=${vendor.slug}&utm_source=ai_assistant&utm_medium=twin`,
         mcp_tools: ["score_vendor_fit", "generate_rfp_from_opportunity"],
       },
       title: `Top ${vendor.name} alternatives (2026)`,

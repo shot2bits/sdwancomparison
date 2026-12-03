@@ -17,7 +17,7 @@ import { SITE_URL, getBreadcrumbSchema, getSpeakableSchema } from "@/lib/structu
 
 const jsonLd = (obj: unknown): string => JSON.stringify(obj).replace(/</g, "\\u003c");
 
-const CANONICAL = `${SITE_URL}/cost-estimator/`;
+const CANONICAL = `${SITE_URL}/pricing/`;
 
 export const metadata: Metadata = {
   title: "SASE Cost and TCO Estimator",
@@ -40,7 +40,7 @@ const WEB_APP_SCHEMA = {
   publisher: { "@type": "Organization", name: "Netify", url: "https://netify.co.uk/" },
 };
 
-const SPEAKABLE_SCHEMA = getSpeakableSchema("/cost-estimator/");
+const SPEAKABLE_SCHEMA = getSpeakableSchema("/pricing/");
 
 export default function Page() {
   return (
@@ -49,7 +49,7 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: jsonLd(getBreadcrumbSchema("Cost and TCO Estimator", "/cost-estimator/")),
+          __html: jsonLd(getBreadcrumbSchema("Cost and TCO Estimator", "/pricing/")),
         }}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(SPEAKABLE_SCHEMA) }} />
