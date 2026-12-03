@@ -1,17 +1,16 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {getShortlistDataset} from '../src/lib/vendors';
-import {mergeNeonProviderRecords} from '../src/lib/live-shortlist';
-import {ProviderMatchRecordSchema} from '../src/lib/provider-matching';
+import {getLiveShortlistDataset} from '../src/lib/live-shortlist';
 import {applyUKEvidence} from '../src/lib/uk-evidence';
 import {publicShortlistPreview} from '../src/lib/public-shortlist';
-// The reconciled fixture contains dated UK reviews. Test their valid window
-// explicitly; the expired-Cato assertion below still exercises expiry.
+// The reconciled match fixture was removed with the evidence-reconciliation
+// research archive (857a124, repeated in b5a8e72). Dated UK reviews now come
+// from the reviewed snapshot. Keep the clock explicit; the expired-Cato
+// assertion below still exercises expiry.
 const originalClock = Date.now;
 Date.now = () => Date.parse('2026-10-29T12:00:00Z');
 try {
-const fixture=JSON.parse(readFileSync('docs/evidence-reconciliation/reconciled-match-fixture.json','utf8'));
-const vendors=mergeNeonProviderRecords(getShortlistDataset(),fixture.providers.map((p:unknown)=>ProviderMatchRecordSchema.parse(p)));
+const {vendors}=await getLiveShortlistDataset();
 const cato=vendors.find(v=>v.slug==='cato-networks')!;
 assert.equal(cato.uk_delivery,'uk_entity');assert.equal(cato.uk_evidence?.entity.status,'evidenced');assert.equal(cato.uk_evidence?.buyer_contract.status,'requires_supplier_confirmation');
 assert(cato.uk_evidence?.entity.source_urls.includes('https://www.catonetworks.com/msa/'));
