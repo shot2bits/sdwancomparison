@@ -15,6 +15,7 @@ import {
 } from "@/lib/structured-data";
 import { datasetVerifiedLong, datasetVerifiedMonth } from "@/lib/dataset-date";
 import SourcedTable from "@/components/SourcedTable";
+import { SaseResellerNote } from "@/components/SaseResellerNote";
 
 export const dynamic = "force-static";
 
@@ -116,6 +117,7 @@ export default async function AlternativesPage({ params }: Props) {
           {`Netify's ${datasetVerifiedMonth()} evidence directory lists alternatives by proven capability count, verification date and name: `}
           {result.shortlist.map((v) => v.name).join("; ")}.
         </p>
+        <SaseResellerNote kind="alternatives" className="mt-4 text-[var(--ink-700)]" />
         <div className="mt-5 flex gap-3 flex-wrap">
           <Link
             href={vendorProfileHref(slug)}

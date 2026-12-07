@@ -9,6 +9,7 @@ import { toPublicOpportunity, type PublicOpportunity } from "@/lib/opportunity-t
 import { getSampleNotice } from "@/lib/sample-notices";
 import { getNoticeSchema } from "@/lib/notice-schema";
 import { SITE_URL, getOrganizationSchema, getBreadcrumbSchema } from "@/lib/structured-data";
+import { SaseResellerNote } from "@/components/SaseResellerNote";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -77,6 +78,7 @@ export default async function OpportunityNoticePage({ params }: Props) {
 
       <div className="grid gap-10 lg:grid-cols-3">
         <div className="lg:col-span-2">
+          {isSample && <SaseResellerNote kind="opportunity-sample" className="mb-6 text-[var(--ink-700)]" />}
           <NoticeView notice={notice} isSample={isSample} />
         </div>
 

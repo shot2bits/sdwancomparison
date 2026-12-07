@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import RfpBundleForm from '@/components/RfpBundleForm';
 import {SITE_URL,getOrganizationSchema,getBreadcrumbSchema} from '@/lib/structured-data';
+import {SaseResellerNote} from '@/components/SaseResellerNote';
 
 const TITLE='Get an SD-WAN and SASE RFP and recommended providers';
 const DESCRIPTION='Describe your requirement and download a ready-to-send RFP with a pack of recommended providers. Needs a work email, your agreement to publish, and an actual publish of the requirement.';
@@ -13,6 +14,7 @@ export default function RfpBundlePage(){
    {schemas.map((s,i)=><script key={i} type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(s)}}/>)}
    <h1 id="page-h1" className="mb-3">{TITLE}</h1>
    <p className="text-lg text-slate-700">{DESCRIPTION}</p>
+   <SaseResellerNote kind="rfp-bundle" className="mt-4 leading-7 text-slate-700" />
    <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-slate-700">
     <li>Downloading needs a work email, your agreement to publish, and an actual publish. Netify then lists the requirement privately with the marketplace&apos;s curated vendors and providers.</li>
     <li>The public board shows the requirement without your company name, and only the sector, products, number of sites and users, and region, unless you opt in. Naming your company reaches a wider audience of providers and vendors you may not have considered. Your free-text description stays private unless you show your company.</li>

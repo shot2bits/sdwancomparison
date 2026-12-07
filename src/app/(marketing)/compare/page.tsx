@@ -4,6 +4,7 @@ import Link from "next/link";
 import { COMPARE_PAIRS } from "@/lib/compare-pages";
 import { getVendor } from "@/lib/vendors";
 import { SITE_URL, getBreadcrumbSchema, getOrganizationSchema } from "@/lib/structured-data";
+import { SaseResellerNote } from "@/components/SaseResellerNote";
 
 /**
  * Index page for the curated /compare/[pair] head-to-heads. Previously
@@ -61,6 +62,7 @@ export default function CompareIndexPage() {
           capability and resilience. Pick a curated pairing, or build your own comparison
           interactively.
         </p>
+        <SaseResellerNote kind="compare-index" className="mt-4 max-w-3xl text-[var(--ink-700)]" />
         <div className="mt-5 flex gap-3 flex-wrap">
           <Link
             href="/marketplace/"

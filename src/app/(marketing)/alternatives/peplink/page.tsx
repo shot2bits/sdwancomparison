@@ -3,6 +3,7 @@ import { SOURCING_DESCRIPTION } from "@/lib/sourcing-contract";
 import type { Metadata } from "next";
 import Link from "next/link";
 import SourcedTable from "@/components/SourcedTable";
+import { SaseResellerNote } from "@/components/SaseResellerNote";
 import { SITE_URL } from "@/lib/structured-data";
 import { peplinkContext, getPeplinkEvidence } from "./content";
 
@@ -19,6 +20,7 @@ export default function PeplinkAlternatives() {
     <h1 className="mb-4">Top Peplink alternatives (2026): provider evidence</h1>
     <p className="text-lg mb-4">{peplinkContext.summary}</p>
     <p className="mb-6">{peplinkContext.scope}</p>
+    <SaseResellerNote kind="alternatives" className="mb-6" />
     <h2 className="text-xl mb-3">What to compare</h2>
     <ul className="list-disc pl-6 space-y-3 mb-6">{peplinkContext.questions.map(q => <li key={q}>{q}</li>)}</ul>
     <p className="mb-2">Primary sources (publication dates not stated; checked {peplinkContext.reviewed_on}):</p>

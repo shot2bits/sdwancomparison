@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getPairsFor } from "@/lib/compare-pages";
 import { CLAIM_LABEL, formatDate, money, priceLabels, providerName, providerResearch, researchSlugs } from "@/lib/workbook-research";
 import { Crumbs, JsonLd, PricingCite, ResearchNotice, SourceCite, breadcrumbLd, host } from "@/components/research/ResearchBits";
+import { SaseResellerNote } from "@/components/SaseResellerNote";
 import { SITE_URL } from "@/lib/structured-data";
 
 export const dynamic = "force-static";
@@ -59,6 +60,7 @@ export default async function ProviderResearchPage({ params }: Props) {
         {r.provider.roles.length ? ` Provider roles: ${r.provider.roles.map((x) => x.replace(/_/g, " ")).join(", ")}.` : ""}
       </p>
       <ResearchNotice />
+      <SaseResellerNote kind="research-provider" />
       {pairs.length > 0 && (
         <p className="text-sm">Compare: {pairs.map((p, i) => <span key={p.slug}>{i ? " · " : ""}<Link href={`/compare/${p.slug}/`} className="underline">{providerName(p.a)} vs {providerName(p.b)}</Link></span>)}</p>
       )}

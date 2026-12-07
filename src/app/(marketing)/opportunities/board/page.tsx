@@ -7,6 +7,7 @@ import BoardList from "@/components/BoardList";
 import MarketOutcomeView from "@/components/MarketOutcomeView";
 import { SAMPLE_NOTICES, sampleNoticePath } from "@/lib/sample-notices";
 import { SITE_URL, getOrganizationSchema, getBreadcrumbSchema, getSpeakableSchema } from "@/lib/structured-data";
+import { SaseResellerNote } from "@/components/SaseResellerNote";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -47,6 +48,7 @@ export default async function OpportunityBoardPage() {
           This board lists {openCount} open requirement{openCount === 1 ? "" : "s"} right now, the same records as the machine-readable feed at <Link className="underline" href="/opportunities/board/data.json">data.json</Link>.
           Each notice is listed privately with Netify&apos;s curated vendors and providers. The public record does not include the company name unless the buyer has opted in. Names, emails, phone numbers and pricing stay off this page.
         </p>
+        <SaseResellerNote kind="opportunities-board" className="mt-4 text-[var(--ink-700)]" />
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/opportunities/new/" className="inline-flex items-center rounded-full bg-amber-500 px-5 py-2 text-sm font-medium text-zinc-950 no-underline transition-colors hover:bg-amber-400">Publish a requirement</Link>
           <Link href="/rfp-bundle/" className="inline-flex items-center rounded-full border border-[var(--ink-300,#ccc)] px-5 py-2 text-sm no-underline text-[var(--ink-800)] hover:bg-[var(--ink-100,#f5f5f5)]">Get an RFP and recommended providers</Link>

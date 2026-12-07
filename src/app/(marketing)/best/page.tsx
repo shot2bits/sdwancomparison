@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BEST_PAGES, bestPageHref, type BestPage } from "@/lib/best-pages";
 import { SITE_URL, getBreadcrumbSchema, getOrganizationSchema } from "@/lib/structured-data";
+import { SaseResellerNote } from "@/components/SaseResellerNote";
 
 /**
  * Index page for the ranked "best of" shortlists. Previously /best/ was a
@@ -69,6 +70,7 @@ export default function BestIndexPage() {
           shortlist builder: 30 platforms and managed providers, graded across 40 capability
           features. Pick the lens that matches your situation, or refine any list interactively.
         </p>
+        <SaseResellerNote kind="best-index" className="mt-4 max-w-3xl text-[var(--ink-700)]" />
         <div className="mt-5 flex gap-3 flex-wrap">
           <Link
             href="/marketplace/"

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CASE_PAGE_SECTORS, SECTORS, formatDate, sectorResearch } from "@/lib/workbook-research";
 import { Crumbs, JsonLd, ResearchNotice, SourceCite, breadcrumbLd } from "@/components/research/ResearchBits";
+import { SaseResellerNote } from "@/components/SaseResellerNote";
 import { SITE_URL } from "@/lib/structured-data";
 
 export const dynamic = "force-static";
@@ -51,6 +52,7 @@ export default async function SectorBestFor({ params }: Props) {
         {r.thin ? ` Evidence is thin for this sector: fewer than five providers publish a citable case, so treat this as a starting list, not a market view.` : ""}
       </p>
       <ResearchNotice />
+      <SaseResellerNote kind="research-sector" />
       <div className="overflow-x-auto">
         <table className="w-full text-sm border-collapse">
           <caption className="text-left text-[var(--ink-500)] mb-2">{name}: providers with a published customer case (source and access date on each row)</caption>

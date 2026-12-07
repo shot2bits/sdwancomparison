@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CASE_PAGE_SECTORS, SECTORS, formatDate, providerResearch, sectorResearch } from "@/lib/workbook-research";
 import { Crumbs, JsonLd, ResearchNotice, SourceCite, breadcrumbLd, host } from "@/components/research/ResearchBits";
+import { SaseResellerNote } from "@/components/SaseResellerNote";
 import { SITE_URL } from "@/lib/structured-data";
 
 export const dynamic = "force-static";
@@ -75,6 +76,7 @@ export default async function SectorCases({ params }: Props) {
         {INTRO[sector]} {r.cases.length} of the 30 providers Netify researches publish a {name.toLowerCase()} customer case. {withSites.length} of them state an estate size, from {Math.min(...withSites.map((x) => x.case.site_count ?? 0))} to {Math.max(...withSites.map((x) => x.case.site_count ?? 0))} sites.
       </p>
       <ResearchNotice />
+      <SaseResellerNote kind="research-cases" />
       <div className="space-y-8 mt-8">
         {r.rows.map((x) => {
           const p = providerResearch(x.case.slug);
