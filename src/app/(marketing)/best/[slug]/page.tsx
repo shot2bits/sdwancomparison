@@ -27,6 +27,7 @@ import {
   getSpeakableSchema,
 } from "@/lib/structured-data";
 import SourcedTable from "@/components/SourcedTable";
+import { SaseResellerNote } from "@/components/SaseResellerNote";
 import { SECTORS, formatDate, sectorResearch } from "@/lib/workbook-research";
 
 export const dynamic = "force-dynamic";
@@ -184,6 +185,7 @@ export default async function BestPage({ params }: Props) {
           <a href="https://netify.co.uk/" className="underline">netify.co.uk</a>
           {". "}{SOURCING_DESCRIPTION}
         </p>
+        <SaseResellerNote kind="best" className="mt-4 text-[var(--ink-700)]" />
 
         <div className="mt-5 flex gap-3 flex-wrap">
           <Link

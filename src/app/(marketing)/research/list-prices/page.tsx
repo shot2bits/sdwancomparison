@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { RESEARCH, formatDate, money, priceLabels, providerName } from "@/lib/workbook-research";
 import { Crumbs, JsonLd, PricingCite, breadcrumbLd, host } from "@/components/research/ResearchBits";
+import { SaseResellerNote } from "@/components/SaseResellerNote";
 import { SITE_URL } from "@/lib/structured-data";
 
 export const dynamic = "force-static";
@@ -47,6 +48,7 @@ export default function ListPricesPage() {
       <p className="eyebrow mb-3">Published prices · Seen {formatDate(RESEARCH.evidence_window.pricing_observed_from)} to {formatDate(RESEARCH.evidence_window.pricing_observed_to)}</p>
       <h1 id="page-h1" className="mb-4">SD-WAN and SASE list prices, with sources</h1>
       <p id="page-subhead" className="text-lg text-[var(--ink-700)]">{DESCRIPTION}</p>
+      <SaseResellerNote kind="research-prices" />
       <p className="text-sm border-l-4 border-[var(--ink-300,#ccc)] pl-3 text-[var(--ink-700)] my-6" data-price-notice>
         Every amount is a list or published price, not a quote. It is shown in the currency the source states, without conversion, and is labelled UK (GBP) or non-UK, and historical where the source is dated or superseded. Real contract prices depend on volume, term, delivery partner and your sites. Ask for comparable quotes through the <a href="https://netify.co.uk/marketplace/" className="underline">Netify marketplace</a>.
       </p>

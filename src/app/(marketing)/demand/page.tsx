@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL, getOrganizationSchema, getBreadcrumbSchema } from "@/lib/structured-data";
 import { getDemandIndex, SUPPRESSION_MIN, type DemandIndex } from "@/lib/demand-index";
+import { SaseResellerNote } from "@/components/SaseResellerNote";
 
 /**
  * The Netify Demand Index (19 July 2026): the public, weekly, first-party
@@ -107,6 +108,7 @@ export default async function DemandIndexPage() {
           ? ` This is week ${index.meta.week}: ${index.totals.projects_all_time} projects on the marketplace to date, ${index.totals.published_all_time} published, ${index.totals.open_opportunities} open on the public board now.`
           : " The index is computing; figures appear here and in the data feed."}
       </p>
+      <SaseResellerNote kind="demand" className="mt-4 max-w-3xl text-[var(--ink-700)]" />
       <p className="mt-2 text-sm text-[var(--ink-500)]">
         {index?.meta.launch_note} Computed {index ? new Date(index.meta.computed_at).toUTCString() : "now"} ·
         methodology {index?.meta.methodology_version ?? "v2026.1"} · machine-readable:{" "}

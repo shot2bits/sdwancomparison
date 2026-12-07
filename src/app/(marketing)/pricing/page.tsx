@@ -4,6 +4,7 @@ import { PRICING_ROUTES } from "@/lib/pricing-routes";
 import { RESEARCH, formatDate, money, providerName } from "@/lib/workbook-research";
 import { JsonLd, PricingCite } from "@/components/research/ResearchBits";
 import { getShortlistFaqSchema } from "@/lib/structured-data";
+import { SaseResellerNote } from "@/components/SaseResellerNote";
 
 const YEAR = 2026;
 const TITLE = `SASE and SD-WAN pricing and licensing models (${YEAR})`;
@@ -121,6 +122,7 @@ export default function PricingPage() {
     <JsonLd data={[getShortlistFaqSchema(faqs)]} />
     <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{TITLE}</h1>
     <p className="mt-5 max-w-3xl text-lg leading-8">Choose the pricing you need. Explore a provisional budget, ask suppliers to price your project, or have Netify source connectivity quotes. Below, find how SASE and SD-WAN are licensed, the published list prices Netify has recorded and the costs that decide the total over three years.</p>
+    <SaseResellerNote kind="pricing" className="mt-4 max-w-3xl leading-7" />
     <div className="mt-10 divide-y divide-slate-200 border-y border-slate-200">
       {PRICING_ROUTES.map(route => <section key={route.id} className="py-8">
         <h2 className="text-2xl font-semibold">{route.title}</h2>

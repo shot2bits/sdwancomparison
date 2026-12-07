@@ -3,6 +3,7 @@ import Link from "next/link";
 import { COMPARE_PAIRS } from "@/lib/compare-pages";
 import { CASE_PAGE_SECTORS, RESEARCH, SECTORS, formatDate, providerName, researchSummarySentence, sectorResearch } from "@/lib/workbook-research";
 import { Crumbs, JsonLd, ResearchNotice, breadcrumbLd } from "@/components/research/ResearchBits";
+import { SaseResellerNote } from "@/components/SaseResellerNote";
 import { SITE_URL } from "@/lib/structured-data";
 
 export const dynamic = "force-static";
@@ -44,6 +45,7 @@ export default function ResearchHub() {
       <h1 id="page-h1" className="mb-4">SD-WAN and SASE provider research</h1>
       <p id="page-subhead" className="text-lg text-[var(--ink-700)]">{DESCRIPTION}</p>
       <ResearchNotice />
+      <SaseResellerNote kind="research" />
 
       <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 my-8">
         {[["Providers", c.providers], ["Evidenced findings", c.findings], ["Sources", c.sources], ["Customer cases", c.cases], ["Named products", c.products], ["Location records", c.site_delivery], ["Offers", c.offers], ["List-price lines", priced]].map(([k, v]) => (

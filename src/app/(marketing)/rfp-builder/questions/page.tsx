@@ -5,6 +5,7 @@ import Link from "next/link";
 import { QUESTION_BANK, SASE_EXTENDED_BANK, bankSummary } from "@/lib/rfp-question-bank";
 import { SITE_URL, getOrganizationSchema, getBreadcrumbSchema, getSpeakableSchema } from "@/lib/structured-data";
 import frameworkData from "@data/harry-rfp-framework.json";
+import { SaseResellerNote } from "@/components/SaseResellerNote";
 
 /**
  * The canonical, in-app home of the Netify RFP question bank. Fully
@@ -80,6 +81,7 @@ export default function QuestionBankPage() {
       <section className="mb-10 max-w-4xl">
         <h2 className="mb-3">How to use this living template</h2>
         <p className="leading-7 text-[var(--ink-700)]">{framework.useIntroduction}</p>
+        <SaseResellerNote kind="rfp-questions" />
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <div className="rounded-xl border border-[var(--ink-200,#e5e5e5)] p-5">
             <h3 className="font-semibold">Question classifications</h3>

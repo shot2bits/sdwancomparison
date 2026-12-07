@@ -3,6 +3,7 @@ import Link from "next/link";
 import MyOpportunities from "@/components/MyOpportunities";
 import { SAMPLE_NOTICES, sampleNoticePath } from "@/lib/sample-notices";
 import { SITE_URL, getOrganizationSchema, getBreadcrumbSchema, getSpeakableSchema } from "@/lib/structured-data";
+import { SaseResellerNote } from "@/components/SaseResellerNote";
 
 const UNDERLAY = "/opportunities/new?prefill=1&engagement=quote_room&scope=underlay_circuits&summary=" + encodeURIComponent("Quick pricing request: underlay circuits. Please quote access/last-mile options and indicative monthly pricing.");
 const OVERLAY = "/opportunities/new?prefill=1&engagement=quote_room&scope=sd_wan.sse.sase&summary=" + encodeURIComponent("Quick pricing request: overlay SD-WAN, SSE and SASE. Please quote a managed solution and indicative pricing.");
@@ -66,6 +67,7 @@ export default function OpportunitiesPage() {
           clear, sign in only to publish, and pricing stays private to you. Need the complete RFP instead?
           The RFP Builder creates one from your answers in about two minutes.
         </p>
+        <SaseResellerNote kind="opportunities" className="mt-4 text-[var(--ink-700)]" />
       </div>
 
       <MyOpportunities />

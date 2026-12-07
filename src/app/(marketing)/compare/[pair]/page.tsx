@@ -20,6 +20,7 @@ import { datasetVerifiedIso, datasetVerifiedMonth } from "@/lib/dataset-date";
 import SourcedTable from "@/components/SourcedTable";
 import WorkbookComparison from "@/components/research/WorkbookComparison";
 import { compareResearch, formatDate } from "@/lib/workbook-research";
+import { SaseResellerNote } from "@/components/SaseResellerNote";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -120,6 +121,7 @@ export default async function ComparePage({ params }: Props) {
         </p>
         <p className="mt-4 text-[var(--ink-700)]" id="ranked-summary">{c.summary}</p>
         {research.updated && <p className="mt-2 text-sm text-[var(--ink-500)]">Desk research updated {formatDate(research.updated)}.</p>}
+        <SaseResellerNote kind="compare" className="mt-4 text-[var(--ink-700)]" />
       </div>
 
       <WorkbookComparison a={cp.a} b={cp.b} />
