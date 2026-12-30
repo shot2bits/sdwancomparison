@@ -1067,7 +1067,7 @@ await withFakeKv(async (store) => {
   const {notifyConfirmedSourcing}=await import("../src/lib/sourcing-notifications");
   await notifyConfirmedSourcing(fallbackRecord);
   assert.equal((await notificationStatus(fallbackId)).desk,"accepted");
-  assert(mails.some(m=>m.to==="support@netify.com"&&m.subject.includes(fallbackId)),"Unset override uses approved JSON desk destination");
+  assert(mails.some(m=>m.to==="support@netify.co.uk"&&m.subject.includes(fallbackId)),"Unset override uses approved JSON desk destination");
   console.log("PASS confirmed buyer recovery: actual auth/request and auth/verify, non-owner denied, no-cookie second device, no-return sign-in, expired/reused link without credential issuance");
 
 });

@@ -13,7 +13,7 @@ const FORBIDDEN = [/support@netify\.com/i, /07590\s?212\s?100/, /harry/i, /yella
 const fixture = {
   a: {
     Providers: [
-      { "Provider ID": "bt", "Existing provider roles": "managed_service_provider; carrier_network_provider", "Netify test email": "support@netify.com", "Netify test telephone": "07590212100", "Research owner": "Harry Yelland" },
+      { "Provider ID": "bt", "Existing provider roles": "managed_service_provider; carrier_network_provider", "Netify test email": "support@netify.co.uk", "Netify test telephone": "07590212100", "Research owner": "Harry Yelland" },
       { "Provider ID": "fortinet-fortisase", "Existing provider roles": "technology_vendor" },
     ],
     Sources: [

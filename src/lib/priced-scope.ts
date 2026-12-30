@@ -113,7 +113,7 @@ export function compareQuotation(scope:PricedScope,value:unknown,now=new Date())
 }
 
 export type PricingPrincipal={buyerId:string;projectId:string;verifiedAt:string;environment:'test'|'live'};
-export type PricingRequest={id:string;environment:'test'|'live';projectId:string;scope:PricedScope;scopeHash:string;recipients:{supplierId:string;name:string;contact:string;components:string[];responseTargetHours:number|null;responseDueAt:string|null}[];disclosedFields:string[];preparedAt:string;authorityHash?:string;delivery?:{channel:'email';mode:'internal_test_capture';actualDestination:'support@netify.com';sender:'not_configured'};previewHash:string;approvedAt:string|null;approvedBy:string|null;dispatch:'not_sent'|'test_recorded';introductions:{supplierId:string;at:string;scopeHash:string;environment:'test'|'live'}[]};
+export type PricingRequest={id:string;environment:'test'|'live';projectId:string;scope:PricedScope;scopeHash:string;recipients:{supplierId:string;name:string;contact:string;components:string[];responseTargetHours:number|null;responseDueAt:string|null}[];disclosedFields:string[];preparedAt:string;authorityHash?:string;delivery?:{channel:'email';mode:'internal_test_capture';actualDestination:'support@netify.co.uk';sender:'not_configured'};previewHash:string;approvedAt:string|null;approvedBy:string|null;dispatch:'not_sent'|'test_recorded';introductions:{supplierId:string;at:string;scopeHash:string;environment:'test'|'live'}[]};
 export function preparePricingRequest(scope:PricedScope,settings:SupplierPricingSettings[],environment:'test'|'live',now=new Date(),authorityHash?:string):PricingRequest{
  const s=PricedScopeSchema.parse(scope);if(scopeReadiness(s).referredRequest.some(gap=>gap!=='Quantities on scope lines'))throw Error('Complete the priced scope before preparing a request');
  if(!settings.length||new Set(settings.map(s=>s.supplierId)).size!==settings.length)throw Error('Choose distinct participating recipients');
@@ -125,7 +125,7 @@ export function preparePricingRequest(scope:PricedScope,settings:SupplierPricing
  // Release one routes referred components only. No live connection is assumed.
  if(components.some(c=>c.mode!=='referred'))throw Error('Automatic pricing is not enabled in this release');
  return {supplierId:p.supplierId,name:p.name,contact:p.authorisedContact.email,components:components.map(c=>c.component),responseTargetHours:p.responseTargetHours,responseDueAt:null};});
- const base={id:crypto.randomUUID(),environment,projectId:s.projectId,scope:s,scopeHash:scopeHash(s),recipients,disclosedFields:['priced_scope'],preparedAt:now.toISOString(),...(authorityHash?{authorityHash}:{}),...(environment==='test'?{delivery:{channel:'email' as const,mode:'internal_test_capture' as const,actualDestination:'support@netify.com' as const,sender:'not_configured' as const}}:{})};
+ const base={id:crypto.randomUUID(),environment,projectId:s.projectId,scope:s,scopeHash:scopeHash(s),recipients,disclosedFields:['priced_scope'],preparedAt:now.toISOString(),...(authorityHash?{authorityHash}:{}),...(environment==='test'?{delivery:{channel:'email' as const,mode:'internal_test_capture' as const,actualDestination:'support@netify.co.uk' as const,sender:'not_configured' as const}}:{})};
  return {...base,previewHash:pricingHash(base),approvedAt:null,approvedBy:null,dispatch:'not_sent',introductions:[]};
 }
 function requestPreviewHash(r:PricingRequest){const {previewHash,approvedAt,approvedBy,dispatch,introductions,...base}=r;return pricingHash(base);}

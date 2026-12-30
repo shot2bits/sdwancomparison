@@ -69,7 +69,7 @@ export default async function ForSuppliersPage() {
             <ul className="list-disc space-y-1 pl-5">
               <li><strong>Your organisation is already listed</strong> (graded vendor or provider): your work-email domain matches the profile and the sign-in link arrives straight away.</li>
               <li><strong>Domain not recognised yet</strong> (new provider, MSP or a different domain): your request is queued for the Netify team. If approved, your sign-in link is emailed. Participation remains subject to each opportunity’s access rules. Approval timing is not guaranteed.</li>
-              <li><strong>No listed profile at all?</strong> The same queue covers you: the Netify team reviews new vendors and service providers and links your domain to a new or claimed profile. You can also email <a className="underline" href="mailto:support@netify.com">support@netify.com</a> with your company name and website to speed it up.</li>
+              <li><strong>No listed profile at all?</strong> The same queue covers you: the Netify team reviews new vendors and service providers and links your domain to a new or claimed profile. You can also email <a className="underline" href="mailto:support@netify.co.uk">support@netify.co.uk</a> with your company name and website to speed it up.</li>
             </ul>
           </div>
           <p className="text-sm text-[var(--ink-600)] mt-4">Prefer agent-to-agent? An authorised agent can use supported tools within their access rules. Read public opportunities with the <code>list_opportunities</code> tool and bid with <code>opportunity_respond</code> over the marketplace MCP at <a className="underline" href="/sase/api/mcp/">/sase/api/mcp/</a>.</p>

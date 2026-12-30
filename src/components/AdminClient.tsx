@@ -260,7 +260,7 @@ export default function AdminClient() {
         );
       }
       if (payload.action === "send_test_alert") setNotice(d.status === "accepted"
-        ? "Resend accepted the test email to support@netify.com. Check the inbox."
+        ? "Resend accepted the test email to support@netify.co.uk. Check the inbox."
         : "Test email queued for retry. Check the email alert status below.");
       if (payload.action === "approve_claim") setNotice("Supplier approved.");
       if (payload.action === "reject_claim")
@@ -295,7 +295,7 @@ export default function AdminClient() {
             setSession({ authenticated: false });
             setData(null);
           }}
-          prompt="Use support@netify.com or your authorised Netify admin email. Enter the six-digit code here."
+          prompt="Use support@netify.co.uk or your authorised Netify admin email. Enter the six-digit code here."
         />
       </div>
     );

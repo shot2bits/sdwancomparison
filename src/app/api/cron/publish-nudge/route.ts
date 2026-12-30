@@ -95,7 +95,7 @@ export async function GET(req: Request) {
         body: JSON.stringify({
           from,
           to: owner,
-          reply_to: "support@netify.com",
+          reply_to: "support@netify.co.uk",
           subject,
           text,
           html,

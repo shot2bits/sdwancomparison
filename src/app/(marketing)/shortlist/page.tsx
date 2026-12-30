@@ -148,7 +148,7 @@ export default async function ShortlistPage({
           response time and acknowledgement of introduction terms. Research
           inclusion alone does not confer panel membership.
         </p>
-        <a href="mailto:support@netify.com?subject=Netify%20response%20panel">
+        <a href="mailto:support@netify.co.uk?subject=Netify%20response%20panel">
           Discuss joining the response panel
         </a>
       </section>

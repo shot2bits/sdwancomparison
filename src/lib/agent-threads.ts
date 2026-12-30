@@ -115,7 +115,7 @@ export async function relink(threadId:unknown){
  await limit('relink:'+t.id,3,3900,'relink_limit');
  const c=await providerContact(t.provider_slug);if(!c)return {ok:true};
  const link=await issueLink(t);
- await sendMail(c.email,'Your link to the Netify conversation',`Here is a new link to the conversation about "${t.title}". It works once and expires in 7 days.\n\n${link}`,'support@netify.com');
+ await sendMail(c.email,'Your link to the Netify conversation',`Here is a new link to the conversation about "${t.title}". It works once and expires in 7 days.\n\n${link}`,'support@netify.co.uk');
  return {ok:true};
 }
 
@@ -151,7 +151,7 @@ async function deliverToProvider(t:Thread,body:string):Promise<{state:MessageSta
  if(!c)return {state:'held',note:'Netify does not have a verified contact for this provider yet, so the message is held. The Netify team can see it.'};
  const link=await issueLink(t);
  const ok=await sendMail(c.email,`A buyer has a question for ${t.provider_name??'you'} on Netify`,
-  `A buyer who published a requirement on the Netify opportunity board has sent you a message.\n\nRequirement: ${t.title}\n\n${body}\n\nOpen the conversation and reply here. No sign-in is needed.\n${link}\n\nThe link works once and expires in 7 days. If you do not want these messages, reply to this email and we will stop them.`,'support@netify.com');
+  `A buyer who published a requirement on the Netify opportunity board has sent you a message.\n\nRequirement: ${t.title}\n\n${body}\n\nOpen the conversation and reply here. No sign-in is needed.\n${link}\n\nThe link works once and expires in 7 days. If you do not want these messages, reply to this email and we will stop them.`,'support@netify.co.uk');
  const testOnPreview=!isProduction()&&Boolean(t.provider_slug)&&isTestProvider(t.provider_slug!);
  if(!ok&&!testOnPreview)return {state:'delivery_failed',note:'The email to the provider could not be delivered, so the message is held. The Netify team can see it.'};
  return {state:'sent',...(testOnPreview?{preview:link}:{})};
@@ -192,7 +192,7 @@ export async function providerReply(threadId:string,body:unknown){
  const t=await getThread(threadId);if(!t||t.kind!=='provider')throw new MarketError(404,'thread_not_found');if(t.status!=='open')throw new MarketError(409,'thread_closed');
  const text=cleanBody(body);await limit('prov:'+t.id+':'+Math.floor(Date.now()/3600000),20,3900);
  const sent=await append(t,{from:'provider',name:t.provider_name??'Provider',body:text,state:'sent'});
- await sendMail(t.buyer_email,`${t.provider_name??'A provider'} replied on your Netify requirement`,`${t.provider_name??'A provider'} has replied about "${t.title}".\n\n${text}\n\nUse your assistant's read_thread tool with thread ${t.id} to read the whole conversation and reply.`,'support@netify.com');
+ await sendMail(t.buyer_email,`${t.provider_name??'A provider'} replied on your Netify requirement`,`${t.provider_name??'A provider'} has replied about "${t.title}".\n\n${text}\n\nUse your assistant's read_thread tool with thread ${t.id} to read the whole conversation and reply.`,'support@netify.co.uk');
  return sent.message;
 }
 export async function teamPost(threadId:string,adminEmail:string,body:unknown){
@@ -200,8 +200,8 @@ export async function teamPost(threadId:string,adminEmail:string,body:unknown){
  const text=cleanBody(body);let cur=t;
  if(!cur.team_joined.includes(adminEmail)){cur={...cur,team_joined:[...cur.team_joined,adminEmail]};await saveThread(cur);cur=(await append(cur,{from:'system',name:'Netify',body:'The Netify team has joined this conversation.',state:'sent'})).thread;}
  const sent=await append(cur,{from:'netify_team',name:'Netify team',body:text,state:'sent'});cur=sent.thread;
- await sendMail(cur.buyer_email,'The Netify team replied on your requirement',`The Netify team has replied about "${cur.title}".\n\n${text}\n\nUse your assistant's read_thread tool with thread ${cur.id} to read the whole conversation and reply.`,'support@netify.com');
- if(cur.kind==='provider'&&finalEnabled('dispatch')&&cur.provider_slug){const c=await providerContact(cur.provider_slug);if(c){const link=await issueLink(cur);await sendMail(c.email,`Netify team message for ${cur.provider_name??'you'}`,`The Netify team has added a message to your conversation about "${cur.title}".\n\n${text}\n\nReply here. No sign-in is needed.\n${link}`,'support@netify.com');}}
+ await sendMail(cur.buyer_email,'The Netify team replied on your requirement',`The Netify team has replied about "${cur.title}".\n\n${text}\n\nUse your assistant's read_thread tool with thread ${cur.id} to read the whole conversation and reply.`,'support@netify.co.uk');
+ if(cur.kind==='provider'&&finalEnabled('dispatch')&&cur.provider_slug){const c=await providerContact(cur.provider_slug);if(c){const link=await issueLink(cur);await sendMail(c.email,`Netify team message for ${cur.provider_name??'you'}`,`The Netify team has added a message to your conversation about "${cur.title}".\n\n${text}\n\nReply here. No sign-in is needed.\n${link}`,'support@netify.co.uk');}}
  return sent.message;
 }
 export async function teamView(threadId:string){

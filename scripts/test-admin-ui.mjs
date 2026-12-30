@@ -10,10 +10,10 @@ const {render,screen,waitFor,cleanup,fireEvent}=await import('@testing-library/r
 const {default:Admin}=await import('../src/components/AdminClient.tsx');
 let authenticated=false,failOverview=true,expired=false,approved=false;
 const writes=[];
-function overview(){return {email_alerts:{recipient:'support@netify.com',pending:0,needs_review:0},admin_email:'support@netify.com',sessions:[],users:[],vendors:[],blocklist:{builtin_count:0,custom:[]},pending:[],claims:[{slug:'fortinet',status:approved?'approved':'pending',email:'fixture@fortinet.com',domain:'fortinet.com',requested:1}],opportunities:[],rfps:[{id:'rfp_fixture',title:'Read-only fixture project',admin_url:'/sase/admin/projects/rfp_fixture/',format:'RFI',status:'published',owner_email:'buyer@example.test',contact_email:null,organisation:'Fixture',sector:null,scope:'SD-WAN',sections:0,questions:0,invited_vendors:0,responses:1,created:1,updated:1}],funnel:{buyer_accounts:1,accounts_with_rfp:1,rfps_total:1,rfps_account_owned:1,rfps_anonymous:0,rfps_published:1,supplier_responses:1,draft_link_captures:0}};}
+function overview(){return {email_alerts:{recipient:'support@netify.co.uk',pending:0,needs_review:0},admin_email:'support@netify.co.uk',sessions:[],users:[],vendors:[],blocklist:{builtin_count:0,custom:[]},pending:[],claims:[{slug:'fortinet',status:approved?'approved':'pending',email:'fixture@fortinet.com',domain:'fortinet.com',requested:1}],opportunities:[],rfps:[{id:'rfp_fixture',title:'Read-only fixture project',admin_url:'/sase/admin/projects/rfp_fixture/',format:'RFI',status:'published',owner_email:'buyer@example.test',contact_email:null,organisation:'Fixture',sector:null,scope:'SD-WAN',sections:0,questions:0,invited_vendors:0,responses:1,created:1,updated:1}],funnel:{buyer_accounts:1,accounts_with_rfp:1,rfps_total:1,rfps_account_owned:1,rfps_anonymous:0,rfps_published:1,supplier_responses:1,draft_link_captures:0}};}
 globalThis.fetch=async(url,init={})=>{
  const u=String(url);
- if(u.includes('/auth/session'))return Response.json({authenticated,admin:authenticated,email:authenticated?'support@netify.com':undefined,role:authenticated?'netify':undefined});
+ if(u.includes('/auth/session'))return Response.json({authenticated,admin:authenticated,email:authenticated?'support@netify.co.uk':undefined,role:authenticated?'netify':undefined});
  if(u.includes('/auth/challenge'))return Response.json({challenge:'fixture'});
  if(u.includes('/auth/request'))return Response.json({emailed:true});
  if(u.includes('/auth/verify')){authenticated=true;return Response.json({ok:true});}
@@ -28,7 +28,7 @@ globalThis.fetch=async(url,init={})=>{
 };
 render(React.createElement(Admin));
 await waitFor(()=>assert.ok(screen.getByLabelText('Work email')));
-fireEvent.change(screen.getByLabelText('Work email'),{target:{value:'support@netify.com'}});
+fireEvent.change(screen.getByLabelText('Work email'),{target:{value:'support@netify.co.uk'}});
 await waitFor(()=>assert.equal(screen.getByRole('button',{name:'Email me a code'}).disabled,false));
 fireEvent.click(screen.getByRole('button',{name:'Email me a code'}));
 await waitFor(()=>assert.ok(screen.getByLabelText('6-digit code from the email')));
@@ -45,7 +45,7 @@ await waitFor(()=>assert.ok(screen.getByText('Supplier approved.')));
 assert.deepEqual(writes,[{action:'approve_claim',slug:'fortinet'}]);
 assert.equal(screen.queryByRole('button',{name:'Approve',exact:true}),null);
 fireEvent.click(screen.getByRole('button',{name:'Send test email',exact:true}));
-await waitFor(()=>assert.ok(screen.getByText('Resend accepted the test email to support@netify.com. Check the inbox.')));
+await waitFor(()=>assert.ok(screen.getByText('Resend accepted the test email to support@netify.co.uk. Check the inbox.')));
 assert.deepEqual(writes.at(-1),{action:'send_test_alert'});
 fireEvent.click(screen.getByRole('button',{name:'Sign out',exact:true}));
 await waitFor(()=>assert.ok(screen.getByLabelText('Work email')));

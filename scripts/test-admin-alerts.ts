@@ -31,7 +31,7 @@ await withFakeKv(async store => {
   const event = {kind:"supplier" as const,reference:"cisco",requested:claim.requested};
   const id = alerts.adminAlertId(event);
   assert.equal(record(id).status,"pending"); assert.equal(sent,1);
-  assert.equal(record(id).payload!.to,"support@netify.com");
+  assert.equal(record(id).payload!.to,"support@netify.co.uk");
   assert.match(record(id).payload!.text,/#supplier-approvals/);
   await alerts.deliverAdminAlert(id); assert.equal(sent,1,"Backoff prevents request bursts");
   const repeat = await alerts.requestSupplierApproval("cisco","qa@cisco.com","cisco.com");
@@ -69,7 +69,7 @@ await withFakeKv(async store => {
   assert.equal(await alerts.sendAdminTestAlert(),"accepted");
   const beforeTestRepeat=sent;
   assert.equal(await alerts.sendAdminTestAlert(),"accepted");assert.equal(sent,beforeTestRepeat);
-  assert.equal(JSON.parse(bodies.at(-1)!).to,"support@netify.com");
+  assert.equal(JSON.parse(bodies.at(-1)!).to,"support@netify.co.uk");
   assert.match(JSON.parse(bodies.at(-1)!).subject,/test/);
   delete process.env.RESEND_API_KEY;
   const noKey=await alerts.requestSupplierApproval("cato","qa@catonetworks.com","catonetworks.com");

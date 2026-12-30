@@ -129,7 +129,7 @@ export async function sendMagicLink(email: string, token: string, role: string, 
 /**
  * Notify the Netify team when a buyer or supplier signs in for the first time.
  * Best effort via Resend (same transport as the magic link). The destination is
- * SIGNUP_NOTIFY_EMAIL, defaulting to support@netify.com. The email address and
+ * SIGNUP_NOTIFY_EMAIL, defaulting to support@netify.co.uk. The email address and
  * status (Buyer or Supplier) are in the subject, as requested. Netify staff
  * sign-ins are internal and never reported. Returns whether an email was sent.
  */
@@ -146,7 +146,7 @@ export async function notifyNewSignup(
   await import('./final-notifications').then(m=>m.queueOwnerNotification('legacy_signup',email.toLowerCase())).catch(()=>console.error('owner_notification_queue_unavailable'));
   const key = activityMailKey();
   if (!key) return false;
-  const to = process.env.SIGNUP_NOTIFY_EMAIL ?? "support@netify.com";
+  const to = process.env.SIGNUP_NOTIFY_EMAIL ?? "support@netify.co.uk";
   const from = process.env.AUTH_FROM_EMAIL ?? "no-reply@mail.netify.co.uk";
   const status = role === "supplier" ? "Vendor" : "Buyer";
   // Attribution block (16 July 2026): every sign-up alert states where the
@@ -201,7 +201,7 @@ export async function notifyCompanyAdded(email: string, name: string | undefined
   if (isAdminEmail(email) || isNetifyDomain(emailDomain(email) ?? "")) return false;
   const key = activityMailKey();
   if (!key) return false;
-  const to = process.env.SIGNUP_NOTIFY_EMAIL ?? "support@netify.com";
+  const to = process.env.SIGNUP_NOTIFY_EMAIL ?? "support@netify.co.uk";
   const from = process.env.AUTH_FROM_EMAIL ?? "no-reply@mail.netify.co.uk";
   try {
     await activityMailFetch("https://api.resend.com/emails", {

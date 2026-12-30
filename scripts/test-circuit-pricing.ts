@@ -96,7 +96,7 @@ await withFakeKv(async (store) => {
       expires: Date.now() + 1e6,
     },
     other = { ...buyer, email: "other@example.test" },
-    admin = { ...buyer, email: "support@netify.com" };
+    admin = { ...buyer, email: "support@netify.co.uk" };
   const id = crypto.randomUUID();
   let r = await s.circuitSave(id, input, 0, buyer);
   assert.equal(r.revision, 1);

@@ -45,7 +45,7 @@ export function recoveryReminder(title: string, link: string, unsubscribe: strin
   const paragraphs = [
     `Your project "${title}" is saved but has not been published.`,
     blocker ?? "You can return to your private draft and review it when you are ready. Nothing is published by opening this link.",
-    blocker ? "Reply to this email to ask Netify to review the issue, or contact support@netify.com. A review does not bypass verification or publish your project. Do not send passwords or sign-in codes." : "If you need help deciding whether to proceed, reply to this email or contact support@netify.com.",
+    blocker ? "Reply to this email to ask Netify to review the issue, or contact support@netify.co.uk. A review does not bypass verification or publish your project. Do not send passwords or sign-in codes." : "If you need help deciding whether to proceed, reply to this email or contact support@netify.co.uk.",
     "Publication requires business verification and your approval. Supplier invitations depend on confirmed eligibility and your selections; publication does not guarantee invitations, responses or prices.",
     "This is your one-off reminder about a saved Netify project. Your private project link must not be shared.",
   ];

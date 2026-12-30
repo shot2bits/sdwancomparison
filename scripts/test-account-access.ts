@@ -17,6 +17,8 @@ await withFakeKv(async store=>{
  const {GET:challenge}=await import('../src/app/api/auth/challenge/route');
  assert.equal(isAdminEmail('rsturt@netify.co.uk'),true);
  assert.equal(isAdminEmail('someone@netify.co.uk'),false);
+ assert.equal(isAdminEmail('support@netify.co.uk'),true);
+ assert.equal(isAdminEmail('support@netify.com'),true,'retired support address remains an admin');
  const admin=await createSession({email:'support@netify.com',role:'buyer',vendor_slug:null});
  const req=makeRequest('GET','http://fixture/sase/api/admin/access-report/',{cookie:sessionCookieHeader(admin.token)});
  assert.equal((await sessionFromRequest(req))?.role,'netify','existing admin session can reach desk without a re-login');

@@ -298,7 +298,7 @@ await withFakeKv(async (store) => {
     const alertId = alertModule.adminAlertId({kind:"project", reference:c.project_reference, revision:publishedSnapshot!.id, format:format === "rfi" ? "RFI" : "RFP"});
     const alertReceipt = store.peekJson<import("../src/lib/admin-alerts").AdminAlert>(`admin-alerts:record:${alertId}`)!;
     assert.equal(alertReceipt.status,"accepted");
-    assert.equal(alertReceipt.payload!.to,"support@netify.com");
+    assert.equal(alertReceipt.payload!.to,"support@netify.co.uk");
     assert.match(alertReceipt.payload!.text,new RegExp(`/admin/projects/${c.project_reference}/`));
     assert(!alertReceipt.payload!.text.includes("PRIVATE_SENTINEL"));
     assert(!alertReceipt.payload!.text.includes(c.project_session_token));
@@ -583,7 +583,7 @@ await withFakeKv(async (store) => {
   const supplierAlertId = alerts.adminAlertId({kind:"supplier",reference:"aryaka",requested:pendingClaim.requested});
   const supplierAlert = store.peekJson<import("../src/lib/admin-alerts").AdminAlert>(`admin-alerts:record:${supplierAlertId}`)!;
   assert.equal(supplierAlert.status,"accepted");
-  assert.equal(supplierAlert.payload!.to,"support@netify.com");
+  assert.equal(supplierAlert.payload!.to,"support@netify.co.uk");
   assert.match(supplierAlert.payload!.text,/#supplier-approvals/);
   assert.equal((await kv.requestVendorClaim("aryaka", "studio@aryaka.com", "aryaka.com")).requested,pendingClaim.requested);
   assert.equal(store.peekJson<import("../src/lib/admin-alerts").AdminAlert>(`admin-alerts:record:${supplierAlertId}`)!.attempts,1);
@@ -595,7 +595,7 @@ await withFakeKv(async (store) => {
       "https://studio-test.vercel.app/sase/api/auth/request/",
       {
         body: {
-          email: "support@netify.com",
+          email: "support@netify.co.uk",
           role: "buyer",
           return_to: "/sase/admin/",
         },
@@ -604,14 +604,14 @@ await withFakeKv(async (store) => {
   );
   assert.equal(adminRequest.status, 200);
   const adminCode = store.peekJson<{ code: string }>(
-    "auth:code:support@netify.com",
+    "auth:code:support@netify.co.uk",
   );
   assert(adminCode);
   const adminVerified = await authVerify.POST(
     makeRequest(
       "POST",
       "https://studio-test.vercel.app/sase/api/auth/verify/",
-      { body: { email: "support@netify.com", code: adminCode.code } },
+      { body: { email: "support@netify.co.uk", code: adminCode.code } },
     ),
   );
   assert.equal(adminVerified.status, 200);

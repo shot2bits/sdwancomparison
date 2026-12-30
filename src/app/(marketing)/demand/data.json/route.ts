@@ -60,7 +60,7 @@ export async function GET() {
       machine_readable: `${SITE_URL}/demand/data.json`,
       licence: "Reuse permitted with attribution to Netify and the canonical URL.",
       suggested_citation: `Netify SASE & SD-WAN Demand Index, ${index?.meta.week ?? "current week"}, Netify Group Limited, ${SITE_URL}/demand/`,
-      support: "support@netify.com",
+      support: "support@netify.co.uk",
     },
   };
 

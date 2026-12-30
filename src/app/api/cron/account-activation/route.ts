@@ -115,7 +115,7 @@ export async function GET(req: Request) {
         body: JSON.stringify({
           from: process.env.AUTH_FROM_EMAIL ?? "no-reply@mail.netify.co.uk",
           to: email,
-          reply_to: "support@netify.com",
+          reply_to: "support@netify.co.uk",
           subject: "The simplest way to compare the SASE & SD-WAN market",
           text,
           html,

@@ -18,17 +18,17 @@ function page(title: string, body: string): Response {
 }
 
 async function handle(req: Request): Promise<Response> {
-  if (!kvConfigured()) return page("Something went wrong", "<p>Please email support@netify.com and we will remove you by hand.</p>");
+  if (!kvConfigured()) return page("Something went wrong", "<p>Please email support@netify.co.uk and we will remove you by hand.</p>");
   const url = new URL(req.url);
   const email = (url.searchParams.get("e") ?? "").toLowerCase().trim();
   const sig = url.searchParams.get("t") ?? "";
   if (!verifyUnsubscribe(email, sig)) {
-    return page("This link is not valid", "<p>The unsubscribe link appears incomplete or altered. Email support@netify.com and we will remove you by hand.</p>");
+    return page("This link is not valid", "<p>The unsubscribe link appears incomplete or altered. Email support@netify.co.uk and we will remove you by hand.</p>");
   }
   await addOptout(email);
   return page(
     "You are unsubscribed",
-    `<p><strong>${email}</strong> will no longer receive reminder or feature emails from the Netify RFP Builder and Marketplace.</p><p>You will still receive emails you request directly, such as sign-in links, and activity alerts on projects you publish.</p><p style="color:#666;font-size:0.9rem">Changed your mind? Email support@netify.com.</p>`,
+    `<p><strong>${email}</strong> will no longer receive reminder or feature emails from the Netify RFP Builder and Marketplace.</p><p>You will still receive emails you request directly, such as sign-in links, and activity alerts on projects you publish.</p><p style="color:#666;font-size:0.9rem">Changed your mind? Email support@netify.co.uk.</p>`,
   );
 }
 
