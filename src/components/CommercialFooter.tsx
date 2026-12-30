@@ -164,8 +164,8 @@ export default function CommercialFooter() {
           <div className="md:text-center">
             <p>
               Email:{" "}
-              <a href="mailto:support@netify.com" className="hover:text-zinc-900">
-                support@netify.com
+              <a href="mailto:support@netify.co.uk" className="hover:text-zinc-900">
+                support@netify.co.uk
               </a>
             </p>
             <p>Tel: +44 (0)333 202 1011</p>

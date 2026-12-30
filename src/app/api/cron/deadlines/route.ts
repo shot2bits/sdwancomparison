@@ -29,7 +29,7 @@ async function sendBuyerEmail(to: string, subject: string, html: string): Promis
     const res = await activityMailFetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-      body: JSON.stringify({ from, to, reply_to: "support@netify.com", subject, html }),
+      body: JSON.stringify({ from, to, reply_to: "support@netify.co.uk", subject, html }),
     });
     return res.ok;
   } catch {

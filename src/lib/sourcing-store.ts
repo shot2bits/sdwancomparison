@@ -107,10 +107,10 @@ return redis.call('DEL',KEYS[1],KEYS[2],KEYS[3])`, 4,
               JSON.stringify({id:record.id,hash:record.payload_hash})]);
           }
           throw new ConfirmationRejected(uncertainEarlierAttempt
-            ? "We could not send your confirmation. An earlier attempt may have been accepted; keep this request and contact support@netify.com."
+            ? "We could not send your confirmation. An earlier attempt may have been accepted; keep this request and contact support@netify.co.uk."
             : [400,422].includes(response.status)
-              ? "We could not send your confirmation. Check your work email and request details, or contact support@netify.com."
-              : "We could not send your confirmation because the email service rejected it. Contact support@netify.com.");
+              ? "We could not send your confirmation. Check your work email and request details, or contact support@netify.co.uk."
+              : "We could not send your confirmation because the email service rejected it. Contact support@netify.co.uk.");
         }
         throw new Error("Confirmation transport was not accepted");
       }

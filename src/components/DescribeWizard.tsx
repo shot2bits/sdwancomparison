@@ -372,7 +372,7 @@ export default function DescribeWizard() {
         // same specific message the API gives, and let the person try a
         // different address without losing the draft.
         if (ad.emailed === false && !ad.dev_link) {
-          throw new Error(ad.message ?? "We could not confirm delivery to that address. Double-check it, try a different work email, or email support@netify.com and we will get you in.");
+          throw new Error(ad.message ?? "We could not confirm delivery to that address. Double-check it, try a different work email, or email support@netify.co.uk and we will get you in.");
         }
         try { sessionStorage.setItem("netify_pending_email", email.trim()); } catch { /* ignore */ }
       }

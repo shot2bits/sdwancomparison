@@ -218,7 +218,7 @@ export async function POST(req: Request) {
         ok: true,
         emailed: false,
         bounced_before: true,
-        message: `We could not deliver to ${email} last time (a ${priorBounce.type.toLowerCase()} delivery failure). Try a different work email, or email support@netify.com and we will get you in.`,
+        message: `We could not deliver to ${email} last time (a ${priorBounce.type.toLowerCase()} delivery failure). Try a different work email, or email support@netify.co.uk and we will get you in.`,
       },
       { headers: cors },
     );

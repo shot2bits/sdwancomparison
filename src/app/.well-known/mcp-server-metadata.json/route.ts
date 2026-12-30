@@ -26,7 +26,7 @@ export async function GET() {
       publisher: {
         name: "Netify Group Limited",
         url: "https://netify.co.uk/",
-        support: "support@netify.com",
+        support: "support@netify.co.uk",
         privacy_policy: "https://netify.co.uk/privacy-policy/",
         terms: "https://netify.co.uk/terms-conditions/",
       },

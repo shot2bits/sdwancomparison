@@ -82,7 +82,7 @@ function sendEmails(body: LeadBody) {
   const key = activityMailKey();
   if (!key) return;
   const from = process.env.LEAD_FROM_EMAIL ?? "shortlist@mail.netify.co.uk";
-  const to = process.env.LEAD_TO_EMAIL ?? "support@netify.com";
+  const to = process.env.LEAD_TO_EMAIL ?? "support@netify.co.uk";
   const vendorList = vendorText(body.top_vendors);
   const linkedVendorList = vendorHtml(body.top_vendors);
   const shortlistUrl = safeNetifyUrl(body.shortlist_url) ?? "https://netify.co.uk/marketplace/";

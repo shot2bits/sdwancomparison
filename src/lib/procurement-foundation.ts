@@ -2,7 +2,7 @@
 import {z} from 'zod';
 import {pricingHash, type PricedScope} from './priced-scope';
 export const PROCUREMENT_VERSION='netify-procurement/1.0.0';
-export const TEST_MAIL_DESTINATION='support@netify.com';
+export const TEST_MAIL_DESTINATION='support@netify.co.uk';
 const id=z.string().trim().min(1).max(160),text=z.string().trim().min(1).max(20000),date=z.iso.datetime({offset:true});
 const permission=z.enum(['read_project','edit_scope','prepare_request','read_offers','draft_messages']);
 export const OrganisationSchema=z.object({id,name:text,roles:z.array(z.enum(['buyer','referral_partner','customer_project_partner','supplying_partner','supplier'])).min(1),sourceRef:text}).strict();

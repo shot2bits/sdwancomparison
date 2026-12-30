@@ -85,7 +85,7 @@ export default function SignIn({ role, prompt, onAuthed, publishRfpId, circuitIn
       if (data.access_pending === true) {
         setPendingReview(data.message ?? "Your access request is waiting for Netify review. No sign-in email has been sent yet.");
       } else if (data.emailed === false && !data.dev_link) {
-        setError(data.message ?? "We could not confirm delivery to that address. Double-check it, try a different work email, or email support@netify.com and we will get you in.");
+        setError(data.message ?? "We could not confirm delivery to that address. Double-check it, try a different work email, or email support@netify.co.uk and we will get you in.");
       } else {
         setSent(data.message ?? (simple ? "Enter the 6-digit code from your email below." : `Sent. Click the link in the email, or type the 6-digit code from it below. Not there within a minute? Check spam.`));
         if (data.dev_link) setDevLink(data.dev_link);

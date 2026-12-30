@@ -11,9 +11,9 @@ assert.equal(editorialReviewStatus({...v,last_verified:'2026-10-01'},r,now).stat
 assert.equal(editorialReviewStatus(v,r,Date.parse('2026-10-31')).status,'expired');
 assert.equal(editorialReviewStatus(v,{...r,reviewer:''},now).status,'invalid');
 assert(evidenceReviewHealth(Date.parse('2026-10-20')).expiring>=23);
-assert.throws(()=>validateSourcingOperations(Date.parse('2026-10-30T12:00:00Z'),'support@netify.com'),/Expired evidence/);
+assert.throws(()=>validateSourcingOperations(Date.parse('2026-10-30T12:00:00Z'),'support@netify.co.uk'),/Expired evidence/);
 const heldNow=Date.parse('2026-10-31T12:00:00Z');
-const health=validateSourcingOperations(heldNow,'support@netify.com');
+const health=validateSourcingOperations(heldNow,'support@netify.co.uk');
 assert.equal(health.expired,23);assert.equal(health.held_expired,23);assert.equal(health.unresolved_expired,0);
 const record={review_due:'2026-10-30T00:00:00Z',source_urls:['https://example.com/retired']};
 const registry={fixture:{fingerprint:evidenceFingerprint(record),held_at:'2026-10-31T00:00:00Z',reason:'Retired pending review'}};

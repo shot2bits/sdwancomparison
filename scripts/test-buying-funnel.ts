@@ -21,7 +21,7 @@ await withFakeKv(async()=>{
  assert.equal((await GET(new Request('https://example.test'))).status,401);
  const buyer=await createSession({role:'buyer',email:'buyer@example.test',vendor_slug:null});
  assert.equal((await GET(new Request('https://example.test',{headers:{cookie:'netify_session='+buyer.token}}))).status,403);
- const admin=await createSession({role:'netify',email:'support@netify.com',vendor_slug:null});
+ const admin=await createSession({role:'netify',email:'support@netify.co.uk',vendor_slug:null});
  const response=await GET(new Request('https://example.test',{headers:{cookie:'netify_session='+admin.token}}));assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'private, no-store');
  const text=await response.text();assert(!text.includes('test_project'));assert(!text.includes('secret'));assert.equal(JSON.parse(text).counts.publication_completed,1);
  const now=Date.now();const stage={environment:'production',at:now-1000,event:'project_started',project_id:'one',source:'shortlist',mode:'quick_list',channel:'mcp'};

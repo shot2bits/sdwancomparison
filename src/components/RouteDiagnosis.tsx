@@ -50,7 +50,7 @@ function recommend(a: Answer): { path: string; href: string; cta: string; why: s
   if (a.formality === "unsure" && a.knowledge === "vague") {
     return {
       path: "Talk it through with Netify",
-      href: "mailto:support@netify.com?subject=Help%20scoping%20a%20SASE%20%2F%20SD-WAN%20project",
+      href: "mailto:support@netify.co.uk?subject=Help%20scoping%20a%20SASE%20%2F%20SD-WAN%20project",
       cta: "Email the Netify team",
       why: "Your requirement and your process are both still taking shape, so a short conversation beats any form: the Netify team will help you frame the problem, then point you at an RFI, a shortlist or a full RFP. If you'd rather read up first, the Insights blog covers SASE and SD-WAN buying end to end.",
       secondary: { label: "Browse the Insights blog", href: "https://netify.co.uk/insights/" },

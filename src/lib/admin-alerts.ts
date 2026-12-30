@@ -5,7 +5,7 @@ import { getLatestPublishedSnapshot } from "./published-snapshot";
 import { getBounce, recordResendSend } from "./email-bounces";
 import { SITE_URL } from "./structured-data";
 
-export const ADMIN_ALERT_TO = "support@netify.com";
+export const ADMIN_ALERT_TO = "support@netify.co.uk";
 const PENDING = "admin-alerts:pending";
 const RETRY_MS = 5 * 60 * 1000;
 // Resend retains idempotency keys for 24h. Never blindly resend an ambiguous
@@ -55,7 +55,7 @@ async function alertPayload(record: AdminAlert): Promise<AdminAlert["payload"] |
     text = `A verified supplier has requested access to the ${e.reference} profile.\nRequested by: ${claim.email}\n\nReview and approve or reject the request (admin sign-in required):\n${SITE_URL}/admin/#supplier-approvals\n\nThe supplier is still pending. Receiving this email does not approve access.`;
   } else if (e.kind === "test") {
     subject = "Netify admin email test — no action needed";
-    text = `This is a test of Netify's Resend alerts to support@netify.com.\n\nNew project publications and supplier approval requests send an email with an admin link. This test has not published a project, invited a supplier or approved access.\n\nOpen admin:\n${SITE_URL}/admin/`;
+    text = `This is a test of Netify's Resend alerts to support@netify.co.uk.\n\nNew project publications and supplier approval requests send an email with an admin link. This test has not published a project, invited a supplier or approved access.\n\nOpen admin:\n${SITE_URL}/admin/`;
   } else {
     const opportunity = await getOpportunity(e.reference);
     if (!opportunity) return null;

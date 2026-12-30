@@ -43,7 +43,7 @@ export const maxDuration = 60;
  * email goes to the admin inbox and nowhere else; ?dry=1 skips the send.
  */
 
-const DIGEST_TO = "support@netify.com";
+const DIGEST_TO = "support@netify.co.uk";
 const WINDOW_MS = 24 * 60 * 60 * 1000;
 
 type Snapshot = { at: number; accounts: number; published: number; responses: number; opportunities: number };

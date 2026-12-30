@@ -25,7 +25,7 @@ export const VETTING_STANDARD_PATH = "/supplier-vetting-standard";
  * (recordPublishLead in lib/rfp-publish), and support reaches a person.
  */
 export const FOLLOW_UP_NOTE =
-  "Every published requirement lands on Netify's internal follow-up list the moment it goes live, and support@netify.com reaches the team directly.";
+  "Every published requirement lands on Netify's internal follow-up list the moment it goes live, and support@netify.co.uk reaches the team directly.";
 
 /** The ruled paragraph, one voice, used where prose fits (the email, compact strips). */
 export const PROMISES_PARAGRAPH =
